@@ -10,9 +10,9 @@ Learn by building real applications. Explore free coding challenges, implement t
 [![Flox](https://img.shields.io/badge/Flox-reproducible-26754e)](https://flox.dev)
 [![License](https://img.shields.io/badge/license-PolyForm_Shield-526447)](LICENSE)
 
-[![Less watching. More building.](public/og.png)](https://youbuildit.dev)
+[![Less watching. More building.](public/og.png)](https://youbuildit.vercel.app)
 
-[Explore challenges](https://youbuildit.dev/challenges) · [Documentation](docs/README.md) · [Contribute](docs/contributing.md)
+[Explore challenges](https://youbuildit.vercel.app/challenges) · [Documentation](docs/README.md) · [Contribute](docs/contributing.md)
 
 ## Run locally
 

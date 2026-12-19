@@ -34,7 +34,7 @@ flowchart LR
 
 The platform uses Next.js, React, TypeScript, and PostgreSQL through Prisma. Challenge content comes from the database; these documentation pages come from the repository's `docs/` directory.
 
-Browse [the challenge library](https://youbuildit.dev/challenges) or read [the source](https://github.com/youbuildit/youbuildit.dev). The repository's [license](../LICENSE) describes permitted use.
+Browse [the challenge library](https://youbuildit.vercel.app/challenges) or read [the source](https://github.com/youbuildit/youbuildit.dev). The repository's [license](../LICENSE) describes permitted use.
 
 ## What the platform provides
 

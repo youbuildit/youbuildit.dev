@@ -11,7 +11,7 @@ export default function DocsActions({
   slug: string;
   markdown: string;
 }) {
-  const url = `https://youbuildit.dev/docs${slug === 'README' ? '' : `/${slug}`}`;
+  const url = `https://youbuildit.vercel.app/docs${slug === 'README' ? '' : `/${slug}`}`;
   const prompt = encodeURIComponent(
     `Help me use You Build It based on this documentation: ${url}`
   );

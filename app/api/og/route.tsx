@@ -331,7 +331,7 @@ export async function GET(request: NextRequest) {
               fontWeight: '600',
             }}
           >
-            youbuildit.dev
+            youbuildit.vercel.app
           </div>
         </div>
       </div>,

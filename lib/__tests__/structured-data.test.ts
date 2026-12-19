@@ -8,6 +8,10 @@ import {
   generateFAQSchema,
   combineSchemas,
 } from '../structured-data';
+import { getBaseUrl } from '../getBaseUrl';
+
+// getBaseUrl.test.ts owns the address itself.
+const siteUrl = getBaseUrl();
 
 describe('generateWebsiteSchema', () => {
   const originalEnv = process.env.NODE_ENV;
@@ -22,7 +26,7 @@ describe('generateWebsiteSchema', () => {
     expect(schema['@context']).toBe('https://schema.org');
     expect(schema['@type']).toBe('WebSite');
     expect(schema.name).toBe('You Build It');
-    expect(schema.url).toBe('https://youbuildit.dev');
+    expect(schema.url).toBe(siteUrl);
   });
 
   it('should include search action', () => {
@@ -124,7 +128,7 @@ describe('generateChallengeSchema', () => {
   it('should include correct URL', () => {
     process.env.NODE_ENV = 'production';
     const schema = generateChallengeSchema(mockChallenge);
-    expect(schema.url).toBe('https://youbuildit.dev/challenge/test-challenge');
+    expect(schema.url).toBe(`${siteUrl}/challenge/test-challenge`);
   });
 
   it('should include difficulty', () => {
@@ -136,11 +140,11 @@ describe('generateChallengeSchema', () => {
 describe('generateBreadcrumbSchema', () => {
   it('should generate valid breadcrumb schema', () => {
     const breadcrumbs = [
-      { name: 'Home', url: 'https://youbuildit.dev' },
-      { name: 'Challenges', url: 'https://youbuildit.dev/challenges' },
+      { name: 'Home', url: siteUrl },
+      { name: 'Challenges', url: `${siteUrl}/challenges` },
       {
         name: 'Challenge',
-        url: 'https://youbuildit.dev/challenge/test-challenge',
+        url: `${siteUrl}/challenge/test-challenge`,
       },
     ];
 
@@ -152,8 +156,8 @@ describe('generateBreadcrumbSchema', () => {
 
   it('should include correct positions', () => {
     const breadcrumbs = [
-      { name: 'Home', url: 'https://youbuildit.dev' },
-      { name: 'Challenges', url: 'https://youbuildit.dev/challenges' },
+      { name: 'Home', url: siteUrl },
+      { name: 'Challenges', url: `${siteUrl}/challenges` },
     ];
 
     const schema = generateBreadcrumbSchema(breadcrumbs);
@@ -162,11 +166,11 @@ describe('generateBreadcrumbSchema', () => {
   });
 
   it('should include names and URLs', () => {
-    const breadcrumbs = [{ name: 'Home', url: 'https://youbuildit.dev' }];
+    const breadcrumbs = [{ name: 'Home', url: siteUrl }];
 
     const schema = generateBreadcrumbSchema(breadcrumbs);
     expect(schema.itemListElement[0].name).toBe('Home');
-    expect(schema.itemListElement[0].item).toBe('https://youbuildit.dev');
+    expect(schema.itemListElement[0].item).toBe(siteUrl);
   });
 });
 
