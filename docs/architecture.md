@@ -59,10 +59,23 @@ charcoal (`#292b25`), and pale sage. The terminal logo uses the same forest
 green with a white prompt. Keep the mark's shape when creating new assets.
 
 UI accents and the inline logo inherit `--brand` from `styles/base.css`.
-Standalone SVGs, browser icons, and social images use the same literal palette.
+Standalone SVGs, browser icons, and share images use the same literal palette.
 When changing it, update `public/logo.svg`, `public/icons/`, `app/icon.svg`,
-`public/og.svg`, and the dynamic OG route together; regenerate PNG/ICO assets
-from their SVG sources.
+and `app/api/og/route.tsx` together; regenerate PNG/ICO assets from their SVG
+sources and save `public/og.png` again.
+
+## Share images
+
+`/api/og` draws every share image in one 1200 x 630 layout with a solid
+background: the home page's terminal, the page's title, one short fact, and the
+site address. Challenge pages, the challenge list, and documentation pages link
+to it with their own title; `lib/og-text.ts` turns the query into the words
+drawn and cuts titles past 84 characters at a word. The route's static fonts and
+their license are in `app/api/og/fonts/`.
+
+The home page and the README use `public/og.png`, a saved copy of
+`/api/og?type=home`. Save it again from a production build when the design
+changes.
 
 ## Challenge data model
 

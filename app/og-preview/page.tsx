@@ -3,35 +3,30 @@
 import React, { useState, useEffect } from 'react';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/sections/Footer';
+import type { ShareImageType } from '@/lib/og-text';
 
 interface OGImagePreviewProps {
   title: string;
-  description: string;
-  type: 'home' | 'challenges' | 'challenge';
-  category?: string;
+  type: ShareImageType;
+  slug?: string;
   difficulty?: 'Beginner' | 'Intermediate' | 'Advanced';
-  skills?: string;
+  time?: string;
 }
 
 function OGImagePreview({
   title,
-  description,
   type,
-  category,
+  slug,
   difficulty,
-  skills,
+  time,
 }: OGImagePreviewProps) {
   const params = new URLSearchParams({
     title,
-    description,
     type,
+    ...(slug && { slug }),
+    ...(type === 'challenge' && difficulty && { difficulty }),
+    ...(type === 'challenge' && time && { time }),
   });
-
-  if (type === 'challenge') {
-    if (category) params.append('category', category);
-    if (difficulty) params.append('difficulty', difficulty);
-    if (skills) params.append('skills', skills);
-  }
 
   const ogImageUrl = `/api/og?${params.toString()}`;
 
@@ -50,18 +45,10 @@ function OGImagePreview({
         <h3 className="font-semibold text-lg mb-2 text-card-foreground line-clamp-1">
           {title}
         </h3>
-        <p className="text-muted-foreground text-sm mb-3 line-clamp-2 leading-relaxed">
-          {description}
-        </p>
         <div className="flex flex-wrap gap-2 text-xs">
           <span className="px-3 py-1 bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 rounded-full font-medium border border-blue-200 dark:border-blue-700">
             Type: {type}
           </span>
-          {category && (
-            <span className="px-3 py-1 bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-100 rounded-full font-medium border border-green-200 dark:border-green-700">
-              Category: {category}
-            </span>
-          )}
           {difficulty && (
             <span
               className={`px-3 py-1 rounded-full font-medium border ${
@@ -73,11 +60,6 @@ function OGImagePreview({
               }`}
             >
               {difficulty}
-            </span>
-          )}
-          {skills && (
-            <span className="px-3 py-1 bg-purple-100 text-purple-900 dark:bg-purple-900 dark:text-purple-100 rounded-full font-medium border border-purple-200 dark:border-purple-700">
-              Skills: {skills}
             </span>
           )}
         </div>
@@ -118,64 +100,36 @@ export default function OGPreviewPage() {
   }, []);
 
   const [customTitle, setCustomTitle] = useState('You Build It');
-  const [customDescription, setCustomDescription] = useState(
-    'Learn by Building Real Applications'
-  );
-  const [customCategory, setCustomCategory] = useState('Web Development');
   const [customDifficulty, setCustomDifficulty] = useState<
     'Beginner' | 'Intermediate' | 'Advanced'
   >('Beginner');
-  const [customSkills, setCustomSkills] = useState(
-    'React, TypeScript, Node.js'
-  );
+  const [customTime, setCustomTime] = useState('4-6 hours');
 
-  const predefinedExamples = [
-    {
-      title: 'You Build It',
-      description: 'Learn by Building Real Applications',
-      type: 'home' as const,
-    },
-    {
-      title: 'Coding Challenges',
-      description:
-        "Build real applications and improve your programming skills with our hands-on coding challenges. Each challenge teaches practical concepts through building tools you'll actually use.",
-      type: 'challenges' as const,
-    },
+  const predefinedExamples: OGImagePreviewProps[] = [
+    { title: 'You Build It', type: 'home' },
+    { title: 'Coding Challenges', type: 'challenges' },
     {
       title: 'Build Your Own cat Tool',
-      description:
-        'Create a command-line tool that displays file contents with various formatting options. Learn about file I/O, text processing, and command-line arguments.',
-      type: 'challenge' as const,
-      category: 'Command Line',
-      difficulty: 'Beginner' as const,
-      skills: 'File I/O, Text Processing, Command-Line Arguments',
+      type: 'challenge',
+      slug: 'build-your-own-cat-tool',
+      difficulty: 'Beginner',
+      time: '2-4 hours',
     },
     {
       title: 'Build Your Own Database',
-      description:
-        'Implement a simple database system from scratch. Learn about data storage, indexing, query processing, and transaction management.',
-      type: 'challenge' as const,
-      category: 'Backend',
-      difficulty: 'Advanced' as const,
-      skills: 'Data Structures, File Systems, SQL',
+      type: 'challenge',
+      slug: 'build-your-own-database',
+      difficulty: 'Advanced',
+      time: '8-10 hours',
     },
+    { title: 'Local development', type: 'docs', slug: 'local-development' },
     {
-      title: 'Build Your Own Docker',
-      description:
-        'Create a container runtime similar to Docker. Learn about Linux containers, namespaces, cgroups, and container orchestration.',
-      type: 'challenge' as const,
-      category: 'DevOps',
-      difficulty: 'Advanced' as const,
-      skills: 'Linux, Systems Programming, Containers',
-    },
-    {
-      title: 'Build Your Own Cut Tool',
-      description:
-        'Implement the Unix cut command for extracting columns from text. Learn about text parsing, field extraction, and command-line processing.',
-      type: 'challenge' as const,
-      category: 'Command Line',
-      difficulty: 'Intermediate' as const,
-      skills: 'Text Processing, Parsing, CLI Tools',
+      title:
+        'Build your own version of the Unix word count tool with streaming input and locale support',
+      type: 'challenge',
+      slug: 'wc-tool',
+      difficulty: 'Beginner',
+      time: '2-4 hours',
     },
   ];
 
@@ -214,32 +168,6 @@ export default function OGPreviewPage() {
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-1">
-                Description
-              </label>
-              <input
-                type="text"
-                value={customDescription}
-                onChange={e => setCustomDescription(e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:border-[var(--brand)] transition-colors"
-                placeholder="Enter custom description"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-1">
-                Category (for challenge type)
-              </label>
-              <input
-                type="text"
-                value={customCategory}
-                onChange={e => setCustomCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:border-[var(--brand)] transition-colors"
-                placeholder="e.g., Web Development"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-1">
                 Difficulty
               </label>
               <select
@@ -257,38 +185,29 @@ export default function OGPreviewPage() {
               </select>
             </div>
 
-            <div className="md:col-span-2">
+            <div>
               <label className="block text-sm font-medium text-foreground mb-1">
-                Skills (comma-separated)
+                Time (for challenge type)
               </label>
               <input
                 type="text"
-                value={customSkills}
-                onChange={e => setCustomSkills(e.target.value)}
+                value={customTime}
+                onChange={e => setCustomTime(e.target.value)}
                 className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:border-[var(--brand)] transition-colors"
-                placeholder="e.g., React, TypeScript, Node.js"
+                placeholder="e.g., 4-6 hours"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <OGImagePreview title={customTitle} type="home" />
+            <OGImagePreview title={customTitle} type="challenges" />
             <OGImagePreview
               title={customTitle}
-              description={customDescription}
-              type="home"
-            />
-            <OGImagePreview
-              title={customTitle}
-              description={customDescription}
-              type="challenges"
-            />
-            <OGImagePreview
-              title={customTitle}
-              description={customDescription}
               type="challenge"
-              category={customCategory}
+              slug={customTitle.toLowerCase().replace(/\s+/g, '-')}
               difficulty={customDifficulty}
-              skills={customSkills}
+              time={customTime}
             />
           </div>
         </div>
@@ -313,85 +232,13 @@ export default function OGPreviewPage() {
           <div className="space-y-6">
             <div>
               <h3 className="text-lg font-semibold text-card-foreground mb-3">
-                OG Image Types
-              </h3>
-              <ul className="space-y-2 text-muted-foreground">
-                <li>
-                  <span className="font-medium text-foreground">Home:</span>{' '}
-                  General site branding with the main tagline
-                </li>
-                <li>
-                  <span className="font-medium text-foreground">
-                    Challenges:
-                  </span>{' '}
-                  Shows difficulty level badges for the challenges listing page
-                </li>
-                <li>
-                  <span className="font-medium text-foreground">
-                    Challenge:
-                  </span>{' '}
-                  Individual challenge with category, difficulty badge, and
-                  skills
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">
                 Specifications
               </h3>
-              <ul className="space-y-2 text-muted-foreground">
-                <li>
-                  Dimensions: 1200x630 pixels (Facebook/Twitter recommended)
-                </li>
-                <li>Format: Dynamic PNG generated via Next.js ImageResponse</li>
-                <li>Brand colors: Primary #26754e, Light #e0eee5</li>
-                <li>Fonts: Inter (system fallback supported)</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">
-                URL Parameters
-              </h3>
-              <ul className="space-y-2 text-muted-foreground">
-                <li>
-                  <code className="bg-muted px-2 py-1 rounded text-foreground font-mono text-xs">
-                    title
-                  </code>
-                  : Main heading text
-                </li>
-                <li>
-                  <code className="bg-muted px-2 py-1 rounded text-foreground font-mono text-xs">
-                    description
-                  </code>
-                  : Subtitle/description text
-                </li>
-                <li>
-                  <code className="bg-muted px-2 py-1 rounded text-foreground font-mono text-xs">
-                    type
-                  </code>
-                  : home | challenges | challenge
-                </li>
-                <li>
-                  <code className="bg-muted px-2 py-1 rounded text-foreground font-mono text-xs">
-                    category
-                  </code>
-                  : Challenge category (challenge type only)
-                </li>
-                <li>
-                  <code className="bg-muted px-2 py-1 rounded text-foreground font-mono text-xs">
-                    difficulty
-                  </code>
-                  : Beginner | Intermediate | Advanced
-                </li>
-                <li>
-                  <code className="bg-muted px-2 py-1 rounded text-foreground font-mono text-xs">
-                    skills
-                  </code>
-                  : Comma-separated skills list
-                </li>
-              </ul>
+              <p className="text-muted-foreground">
+                1200x630 PNG in the site&apos;s terminal colors, set in Geist
+                and Geist Mono. The query takes type (home, challenges,
+                challenge or docs), title, slug, difficulty and time.
+              </p>
             </div>
 
             <div>
