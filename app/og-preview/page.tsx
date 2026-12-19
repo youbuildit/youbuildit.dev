@@ -205,6 +205,7 @@ export default function OGPreviewPage() {
             <OGImagePreview
               title={customTitle}
               type="challenge"
+              slug={customTitle.toLowerCase().replace(/\s+/g, '-')}
               difficulty={customDifficulty}
               time={customTime}
             />
