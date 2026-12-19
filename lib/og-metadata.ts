@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { getBaseUrl } from './getBaseUrl';
+import type { ShareImageType } from './og-text';
 
 interface OpenGraphMetadataOptions {
   title: string;
   description: string;
   path?: string;
   type?: 'website' | 'article';
-  image?: string;
+  imageTitle?: string;
   imageAlt?: string;
   challengeData?: {
     category: string;
@@ -21,23 +22,28 @@ export function generateOpenGraphMetadata({
   description,
   path = '',
   type = 'website',
-  image,
+  imageTitle,
   imageAlt,
   challengeData,
 }: OpenGraphMetadataOptions): Metadata {
   const baseUrl = getBaseUrl();
   const fullUrl = `${baseUrl}${path}`;
 
-  // Generate dynamic OG image URL if not provided
-  const ogImageType = challengeData
+  const imageType: ShareImageType = challengeData
     ? 'challenge'
     : path === '/challenges'
       ? 'challenges'
-      : 'home';
-  const ogImageUrl =
-    image ||
-    (!challengeData ? `${baseUrl}/og.png` : undefined) ||
-    `${baseUrl}/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}${challengeData ? `&type=challenge&category=${encodeURIComponent(challengeData.category)}&difficulty=${challengeData.difficulty}&skills=${encodeURIComponent(challengeData.skills.slice(0, 3).join(', '))}` : `&type=${ogImageType}`}`;
+      : 'docs';
+  const query = new URLSearchParams({
+    type: imageType,
+    title: imageTitle ?? title,
+    slug: path === '/docs' ? 'overview' : path.slice(path.lastIndexOf('/') + 1),
+    ...(challengeData && {
+      difficulty: challengeData.difficulty,
+      time: challengeData.estimatedTime,
+    }),
+  });
+  const ogImageUrl = `${baseUrl}/api/og?${query}`;
 
   const metadata: Metadata = {
     title: title.includes('You Build It') ? title : `${title} - You Build It`,
@@ -173,7 +179,7 @@ export const defaultSiteMetadata: Metadata = {
       'Helping you become a better software engineer through coding challenges that build real applications.',
     images: [
       {
-        url: '/api/og?type=home',
+        url: '/og.png',
         width: 1200,
         height: 630,
         alt: 'You Build It - Learn by Building Real Applications',

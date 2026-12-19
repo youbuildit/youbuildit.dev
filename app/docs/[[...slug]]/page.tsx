@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${doc.title} — Documentation`,
         description: doc.description,
         path: docHref(doc.slug),
-        image: '/og.png',
+        imageTitle: doc.title,
       })
     : {};
 }

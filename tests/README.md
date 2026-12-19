@@ -28,6 +28,7 @@ bun run test:coverage
 - ✅ **toc-utils.ts** - Table of contents utilities (slugify, extract headings)
 - ✅ **subscription.ts** - User subscription access control
 - ✅ **structured-data.ts** - Schema.org JSON-LD generators
+- ✅ **og-text.ts** - Share image title cutting
 
 ### Components (`components/`)
 
@@ -43,6 +44,7 @@ bun run test:coverage
 lib/__tests__/
 ├── formatShortDate.test.ts
 ├── getBaseUrl.test.ts
+├── og-text.test.ts
 ├── structured-data.test.ts
 ├── subscription.test.ts
 ├── toc-utils.test.ts
