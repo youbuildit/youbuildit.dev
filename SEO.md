@@ -62,7 +62,7 @@ This document outlines all SEO improvements implemented for the You Build It pla
 - Includes sitemap location
 - Sets crawl delay for respectful crawling
 
-**Example URL**: `https://youbuildit.dev/robots.txt`
+**Example URL**: `https://youbuildit.vercel.app/robots.txt`
 
 ### 2. XML Sitemap (`/app/sitemap.xml/route.ts`)
 
@@ -75,7 +75,7 @@ This document outlines all SEO improvements implemented for the You Build It pla
 - Proper XML namespace declarations
 - Caching for performance
 
-**Example URL**: `https://youbuildit.dev/sitemap.xml`
+**Example URL**: `https://youbuildit.vercel.app/sitemap.xml`
 
 ### 3. Structured Data (`/lib/structured-data.ts`)
 
@@ -92,7 +92,7 @@ This document outlines all SEO improvements implemented for the You Build It pla
   "description": "Learn by building real applications",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://youbuildit.dev/challenges?search={search_term_string}"
+    "target": "https://youbuildit.vercel.app/challenges?search={search_term_string}"
   }
 }
 ```

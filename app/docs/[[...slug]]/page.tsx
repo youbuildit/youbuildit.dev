@@ -94,7 +94,7 @@ export default async function DocsPage({ params }: Props) {
                 </div>
                 <div className="docs-base">
                   <span>Production · base URL</span>
-                  <code>https://youbuildit.dev</code>
+                  <code>https://youbuildit.vercel.app</code>
                 </div>
               </>
             )}

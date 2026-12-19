@@ -6,7 +6,7 @@ group: Reference
 
 # API reference
 
-These read-only endpoints power the public website. No account is required. Use the origin of your website instance: `https://youbuildit.dev` for the public site or `http://127.0.0.1:4317` for a local development server.
+These read-only endpoints power the public website. No account is required. Use the origin of your website instance: `https://youbuildit.vercel.app` for the public site or `http://127.0.0.1:4317` for a local development server.
 
 These are application endpoints rather than a separately versioned API. Handle non-success responses, tolerate additional fields, and avoid frequent polling. Cross-origin browser access is not a documented contract; the frontend examples below assume a request from the same origin.
 
@@ -34,7 +34,7 @@ sequenceDiagram
 Returns an array containing published challenge summaries. A successful empty result is `[]`. The current implementation returns the full list rather than paginated results; the website applies search and filters in the browser.
 
 ```bash
-curl --fail --show-error https://youbuildit.dev/api/challenges
+curl --fail --show-error https://youbuildit.vercel.app/api/challenges
 ```
 
 The following is an illustrative summary for the word-counter project. Content, skills, timing, and solution availability can change:
@@ -126,7 +126,7 @@ Returns a ZIP attachment when the published challenge has solution files. Save a
 
 ```bash
 curl --fail --show-error --output solution.zip \
-  https://youbuildit.dev/api/challenges/build-your-own-wc-tool/solution/download
+  https://youbuildit.vercel.app/api/challenges/build-your-own-wc-tool/solution/download
 unzip -l solution.zip
 ```
 
