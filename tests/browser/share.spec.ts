@@ -58,3 +58,22 @@ test('share tags carry each page’s own picture', async ({ page }) => {
     expect(drawn, picture).toEqual({ width: 1200, height: 630, solid: true });
   }
 });
+
+// Intent: every picture carries the site address. A title too tall for its
+// size pushes the address down into the bottom margin, which is otherwise bare.
+test('a short title of long words leaves the address in place', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const bare = await page.evaluate(async () => {
+    const response = await fetch(
+      '/api/og?type=challenge&title=Command-Line+Password+Manager'
+    );
+    const bitmap = await createImageBitmap(await response.blob());
+    const context = new OffscreenCanvas(1200, 630).getContext('2d')!;
+    context.drawImage(bitmap, 0, 0);
+    const margin = context.getImageData(0, 590, 1200, 40).data;
+    return margin.every((value, index) => value === margin[index % 4]);
+  });
+  expect(bare).toBe(true);
+});

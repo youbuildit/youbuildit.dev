@@ -29,7 +29,9 @@ export function shareImageText(query: URLSearchParams) {
   return {
     lead,
     rest,
-    size: title.length <= 30 ? 116 : title.length <= 48 ? 92 : 76,
+    // A title that does not split wraps freely, and three lines at 116 would
+    // push the address off the picture.
+    size: title.length <= (lead ? 30 : 20) ? 116 : title.length <= 48 ? 92 : 76,
     // Past this a title can take four lines, which only fit set closer.
     tight: title.length > 64,
     command: {
