@@ -62,7 +62,7 @@ Migrations create the schema; they do not copy the public catalog. A successful 
 
 For content-related development, use your own development dataset. You can inspect or create a local record with `bunx prisma studio` while the development URL is exported. A basic `Challenge` needs a unique `slug`, a title and summary, a difficulty, category, skills, estimated time, and Markdown content. Set `published` to true to make it visible; leave `hasSolution` false unless you also provide solution files.
 
-Do not use `scripts/seed-browser.ts` as a production importer. It intentionally accepts only a database named `youbuildit_test` and creates a clearly labeled automation fixture. The public catalog and your local test fixture are different datasets.
+Do not use `scripts/seed-browser.ts` as a production importer. It intentionally accepts only a database named `youbuildit_test` and creates clearly labeled automation fixtures. The public catalog and your local test fixtures are different datasets.
 
 ## Start the website
 

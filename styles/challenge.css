@@ -199,6 +199,7 @@
   font-weight: 600;
 }
 .brief-nav small {
+  flex-shrink: 0;
   color: var(--brand);
   font-weight: 400;
 }
@@ -286,10 +287,13 @@
   .brief-start a,
   .brief-feedback a,
   .brief-done,
-  .brief-code figcaption button,
-  .brief-page .solution-panel :is(button, summary) {
+  .brief-code figcaption button {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .brief-page .solution-panel :is(button, summary) {
     min-height: 44px;
     min-width: 44px;
   }

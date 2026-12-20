@@ -69,9 +69,9 @@ In quick search, focus the input before using arrow keys. The green row is the r
 
 If an old tab behaves differently after an update, reload it so its JavaScript and styles match the current server. If the issue remains, report the browser, viewport size, whether you used the pointer or keyboard, and the sequence that reproduced it. The background page should not scroll while the search dialog is open.
 
-## A local page contains only the browser-test fixture
+## A local page contains only the browser-test fixtures
 
-The browser verification script builds against an isolated test database. Its fixture is labeled as a test challenge and is not the full public catalog. If you reuse that build for a manual preview, some generated pages may still reflect the test dataset.
+The browser verification script builds against an isolated test database. Its fixtures are labeled as test challenges and are not the full public catalog. If you reuse that build for a manual preview, some generated pages may still reflect the test dataset.
 
 Stop the preview, configure your intended development database, rebuild, and restart. Rebuilding changes application output; it does not copy challenge records into your database. See [Local development](local-development.md) for the difference between schema setup and content setup.
 

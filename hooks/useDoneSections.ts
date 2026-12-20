@@ -13,15 +13,11 @@ function read(key: string) {
 }
 
 function subscribe(onChange: () => void) {
-  const fromOtherTab = () => {
-    memory.clear();
-    onChange();
-  };
   window.addEventListener(CHANGE, onChange);
-  window.addEventListener('storage', fromOtherTab);
+  window.addEventListener('storage', onChange);
   return () => {
     window.removeEventListener(CHANGE, onChange);
-    window.removeEventListener('storage', fromOtherTab);
+    window.removeEventListener('storage', onChange);
   };
 }
 
@@ -50,10 +46,12 @@ export function useDoneSections(slug: string) {
     const next = JSON.stringify(
       done.includes(id) ? done.filter(item => item !== id) : [...done, id]
     );
-    memory.set(key, next);
     try {
       localStorage.setItem(key, next);
-    } catch {}
+      memory.delete(key);
+    } catch {
+      memory.set(key, next);
+    }
     window.dispatchEvent(new Event(CHANGE));
   };
   return { done, toggle };

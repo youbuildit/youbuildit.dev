@@ -16,6 +16,8 @@ export default function MDXContent({
     ...MDXComponents,
     h2: ({ children }) => {
       const title = getTextContent(children);
+      // The page's section list takes the place of the brief's own contents.
+      if (/table of contents/i.test(title)) return null;
       return (
         <div className="brief-section">
           <Heading tabIndex={-1}>{children}</Heading>
@@ -24,10 +26,5 @@ export default function MDXContent({
       );
     },
   };
-  return (
-    <ReactMarkdown components={components}>
-      {/* The page's section list takes the place of the brief's own contents. */}
-      {content.replace(/^#{1,6}[ \t]+.*table of contents.*$/gim, '')}
-    </ReactMarkdown>
-  );
+  return <ReactMarkdown components={components}>{content}</ReactMarkdown>;
 }

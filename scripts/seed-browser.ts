@@ -49,7 +49,7 @@ try {
     update: {},
     create: {
       slug: 'build-your-own-json-parser',
-      title: 'Build Your Own JSON Parser',
+      title: 'Test fixture: JSON parser',
       summary:
         'Implement a JSON parser from scratch. Dive deep into parsing techniques, recursive algorithms, and data structures.',
       difficulty: 'INTERMEDIATE',

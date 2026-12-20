@@ -23,6 +23,7 @@ export default function TableOfContents({
   const [current, setCurrent] = useState(all[0]?.id);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const chosen = useRef('');
   const { done } = useDoneSections(slug);
   const marked = sections.filter(section => done.includes(section.id)).length;
 
@@ -32,11 +33,22 @@ export default function TableOfContents({
         parseFloat(
           getComputedStyle(document.documentElement).scrollPaddingTop
         ) || 0;
-      let reached = ids.split(' ')[0];
-      for (const id of ids.split(' ')) {
+      const order = ids.split(' ');
+      let reached = order[0];
+      for (const id of order) {
         const element = document.getElementById(id);
         if (element && element.getBoundingClientRect().top <= padding + 40)
           reached = id;
+      }
+      // At the end of the page the last sections can never reach the top.
+      const bottom = window.innerHeight + window.scrollY;
+      if (
+        window.scrollY > 0 &&
+        bottom >= document.documentElement.scrollHeight - 2
+      ) {
+        const picked = order.indexOf(chosen.current);
+        reached =
+          order[picked > order.indexOf(reached) ? picked : order.length - 1];
       }
       setCurrent(reached);
     };
@@ -52,6 +64,9 @@ export default function TableOfContents({
   // The browser still follows the link; this only brings focus along.
   const choose = (id: string) => {
     setOpen(false);
+    // Nothing scrolls, so nothing else would mark it, at the end of the page.
+    chosen.current = id;
+    setCurrent(id);
     document.getElementById(id)?.focus({ preventScroll: true });
   };
   const link = (section: Section) => (

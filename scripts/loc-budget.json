@@ -5,7 +5,6 @@
     "app/challenges/ChallengesPageContent.tsx": 531,
     "app/og-preview/page.tsx": 414,
     "app/terms/page.tsx": 419,
-    "components/ChallengeSolution.tsx": 729,
-    "components/mdx/MDXComponents.tsx": 363
+    "components/ChallengeSolution.tsx": 729
   }
 }

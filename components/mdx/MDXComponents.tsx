@@ -159,7 +159,7 @@ const MDXComponents: Components = {
   // Tables
   table: ({ children, ...props }) => (
     <div
-      className="overflow-x-auto mb-6 brief-table"
+      className="overflow-x-auto mb-6"
       tabIndex={0}
       role="group"
       aria-label="Table"
