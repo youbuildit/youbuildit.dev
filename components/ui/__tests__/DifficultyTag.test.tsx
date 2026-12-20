@@ -36,7 +36,7 @@ describe('DifficultyTag', () => {
     expect(tag).toHaveClass('text-sm', 'px-3', 'py-[3px]');
   });
 
-  // Intent: approved badge plan; the level never rests on color alone.
+  // Intent: the level never rests on color alone.
   it.each([
     ['Beginner', 1],
     ['Intermediate', 2],

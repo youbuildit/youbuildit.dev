@@ -5,8 +5,8 @@ import LevelMark from './LevelMark';
 
 // Fill, words and border for each level; docs/architecture.md lists them.
 const difficultyColors = {
-  Beginner: 'border-[#b8d7bf] bg-[#e0eee5] text-[#1c573a]',
-  Intermediate: 'border-[#26754e] bg-[#26754e] text-white',
+  Beginner: 'border-[#b8d7bf] bg-[var(--brand-light)] text-[var(--brand-dark)]',
+  Intermediate: 'border-[var(--brand)] bg-[var(--brand)] text-white',
   Advanced: 'border-[#28332c] bg-[#28332c] text-[#f5f8f1]',
 };
 

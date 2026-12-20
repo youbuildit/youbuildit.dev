@@ -64,8 +64,8 @@ When changing it, update `public/logo.svg`, `public/icons/`, `app/icon.svg`,
 and `app/api/og/route.tsx` together; regenerate PNG/ICO assets from their SVG
 sources and save `public/og.png` again.
 
-Challenge levels use these colors, and the brand forest and mint above. No level
-uses a gradient.
+Challenge level badges use the colors below; none uses a gradient. The difficulty
+menu's chevrons use `--brand` and the share image's use mint `#a5d6b9`.
 
 | Level        | Fill      | Words     | Border    |
 | ------------ | --------- | --------- | --------- |

@@ -34,7 +34,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-// Intent: approved badge plan; a title and its badge never touch.
+// Intent: a title and its badge never touch.
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   test(`card titles stay clear of their level at ${width}px`, async ({
     page,
@@ -66,7 +66,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   });
 }
 
-// Intent: approved badge plan; every badge passes AA contrast. A gradient
+// Intent: every badge passes AA contrast. A gradient
 // comes back from axe as incomplete, so incomplete badges fail too.
 test('the library badges pass the contrast check', async ({ page }) => {
   await page.goto('/challenges');
@@ -89,7 +89,7 @@ test('the library badges pass the contrast check', async ({ page }) => {
   expect(await badges(results.passes)).toHaveLength(challenges.length);
 });
 
-// Intent: approved badge plan; filters carry the chevrons, and quick search
+// Intent: filters carry the chevrons, and quick search
 // drops them at 600px and under so all four filters fit a phone.
 test('the difficulty filters draw the level chevrons', async ({ page }) => {
   await page.goto('/challenges');
