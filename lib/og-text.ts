@@ -34,6 +34,7 @@ export function shareImageText(query: URLSearchParams) {
     size: title.length <= (lead ? 30 : 20) ? 116 : title.length <= 48 ? 92 : 76,
     // Past this a title can take four lines, which only fit set closer.
     tight: title.length > 64,
+    level: type === 'challenge' ? query.get('difficulty') : null,
     command: {
       home: 'git init',
       challenges: 'ls challenges',

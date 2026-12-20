@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/sections/Footer';
 import type { ShareImageType } from '@/lib/og-text';
+import DifficultyTag from '@/components/ui/DifficultyTag';
 
 interface OGImagePreviewProps {
   title: string;
@@ -49,19 +50,7 @@ function OGImagePreview({
           <span className="px-3 py-1 bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 rounded-full font-medium border border-blue-200 dark:border-blue-700">
             Type: {type}
           </span>
-          {difficulty && (
-            <span
-              className={`px-3 py-1 rounded-full font-medium border ${
-                difficulty === 'Beginner'
-                  ? 'bg-emerald-100 text-emerald-900 border-emerald-200 dark:bg-emerald-900 dark:text-emerald-100 dark:border-emerald-700'
-                  : difficulty === 'Intermediate'
-                    ? 'bg-amber-100 text-amber-900 border-amber-200 dark:bg-amber-900 dark:text-amber-100 dark:border-amber-700'
-                    : 'bg-red-100 text-red-900 border-red-200 dark:bg-red-900 dark:text-red-100 dark:border-red-700'
-              }`}
-            >
-              {difficulty}
-            </span>
-          )}
+          {difficulty && <DifficultyTag difficulty={difficulty} />}
         </div>
         <div className="mt-3 pt-3 border-t border-border">
           <a

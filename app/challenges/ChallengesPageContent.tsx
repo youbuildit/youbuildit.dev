@@ -16,6 +16,7 @@ import { useChallenges } from '@/hooks/useChallenges';
 import Footer from '@/components/sections/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import DifficultyTag from '@/components/ui/DifficultyTag';
+import LevelMark from '@/components/ui/LevelMark';
 import {
   Search,
   Clock,
@@ -133,7 +134,9 @@ export default function ChallengesPageContent() {
             className={`${viewMode === 'grid' ? 'flex flex-col' : 'flex items-center justify-between'}`}
           >
             <div className={viewMode === 'grid' ? 'mb-4' : 'flex-1'}>
-              <div className="flex items-start justify-between mb-3">
+              <div
+                className={`flex mb-3 ${viewMode === 'grid' ? 'flex-col-reverse items-start gap-3' : 'items-start justify-between'}`}
+              >
                 <h3
                   className={`font-semibold text-card-foreground group-hover:text-[var(--brand)] transition-colors ${
                     viewMode === 'grid' ? 'text-xl' : 'text-lg'
@@ -141,13 +144,7 @@ export default function ChallengesPageContent() {
                 >
                   {challenge.title}
                 </h3>
-                <div
-                  className={`flex ${
-                    viewMode === 'grid'
-                      ? 'flex-col gap-1 items-end'
-                      : 'flex-row gap-2 items-center ml-4'
-                  }`}
-                >
+                <div className={viewMode === 'grid' ? 'flex' : 'flex ml-4'}>
                   <DifficultyTag
                     difficulty={challenge.difficulty}
                     size="sm"
@@ -331,6 +328,12 @@ export default function ChallengesPageContent() {
                         updateUrlParams({ difficulty: value });
                       }}
                       options={difficulties}
+                      // "All" keeps an empty slot so the words line up.
+                      optionIcon={level => (
+                        <span className="inline-flex w-4 text-[var(--brand)]">
+                          <LevelMark level={level} />
+                        </span>
+                      )}
                       placeholder="All Difficulties"
                       icon={
                         <Target className="h-4 w-4 text-muted-foreground" />

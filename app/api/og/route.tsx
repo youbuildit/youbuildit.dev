@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
 import { shareImageText } from '@/lib/og-text';
+import LevelMark from '@/components/ui/LevelMark';
 
 // The site's palette; the picture is the home page's terminal.
 const NIGHT = '#28332c';
@@ -22,7 +23,7 @@ const fonts = Promise.all([
 ]);
 
 export async function GET(request: NextRequest) {
-  const { lead, rest, size, tight, command, facts } = shareImageText(
+  const { lead, rest, size, tight, command, facts, level } = shareImageText(
     request.nextUrl.searchParams
   );
   const words = rest.split(' ');
@@ -76,10 +77,12 @@ export async function GET(request: NextRequest) {
           style={{
             display: 'flex',
             alignItems: 'center',
+            gap: 18,
             fontSize: 36,
             color: '#b4c0b1',
           }}
         >
+          {level && <LevelMark level={level} height={27} color={MINT} />}
           {facts}
         </div>
       </div>
