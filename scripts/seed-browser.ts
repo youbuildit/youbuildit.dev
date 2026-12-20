@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
@@ -40,6 +41,22 @@ try {
           fileType: 'SOURCE',
         },
       },
+    },
+  });
+  // A published brief, for checks that need real prose and long code lines.
+  await prisma.challenge.upsert({
+    where: { slug: 'build-your-own-json-parser' },
+    update: {},
+    create: {
+      slug: 'build-your-own-json-parser',
+      title: 'Test fixture: JSON parser',
+      summary:
+        'Implement a JSON parser from scratch. Dive deep into parsing techniques, recursive algorithms, and data structures.',
+      difficulty: 'INTERMEDIATE',
+      category: 'Parsing',
+      skills: ['Parsing', 'Data Structures', 'Recursion', 'Error Handling'],
+      estimatedTime: '4-6 hours',
+      content: readFileSync('tests/fixtures/json-parser.md', 'utf8'),
     },
   });
 } finally {

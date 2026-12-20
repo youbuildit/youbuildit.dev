@@ -8,7 +8,7 @@ group: Start here
 
 You only need a browser to explore You Build It. To implement a challenge, use an editor and the tools for your chosen programming language. You do not need to run this website, create an account, or use the same language as a reference solution.
 
-The platform gives you a project brief and, for some challenges, an implementation to study. Your code stays in your own directory or repository. The site does not execute submissions, grade your work, or track completion for you.
+The platform gives you a project brief and, for some challenges, an implementation to study. Your code stays in your own directory or repository. The site does not execute submissions or grade your work. You can mark sections of a brief as done; those marks are saved only in your browser, and clearing its data removes them.
 
 ## Choose a challenge
 

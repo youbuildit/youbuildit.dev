@@ -1,6 +1,6 @@
 // Utility functions for extracting headings and generating table of contents
 
-// Helper function to generate heading IDs (same as in MDXComponents)
+// Headings and the section list must share these ids.
 export function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -36,15 +36,4 @@ export function extractHeadings(content: string): HeadingData[] {
   }
 
   return headings;
-}
-
-// Check if content has a table of contents section
-export function hasTableOfContents(content: string): boolean {
-  return /^#{1,6}\s+.*table of contents/im.test(content);
-}
-
-// Filter headings to only show relevant ones for TOC
-export function filterTocHeadings(headings: HeadingData[]): HeadingData[] {
-  // Only show h2, h3, and h4 in the table of contents
-  return headings.filter(heading => heading.level >= 2 && heading.level <= 4);
 }

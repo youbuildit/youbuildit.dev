@@ -1,0 +1,338 @@
+.brief-page {
+  display: grid;
+  grid-template-columns: minmax(0, 880px) 260px;
+  grid-template-rows: auto 1fr;
+  justify-content: space-between;
+  column-gap: 32px;
+  padding-block: 40px 64px;
+  overflow-wrap: anywhere;
+}
+.brief-head,
+.brief-body {
+  grid-column: 1;
+  min-width: 0;
+}
+.brief-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.brief-crumbs a,
+.brief-start a,
+.brief-feedback a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.brief-head h1 {
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 24px 0 20px;
+}
+.brief-summary {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--quiet);
+}
+.brief-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.brief-facts li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.brief-skills {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+.brief-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin: 20px 0 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.brief-start p {
+  max-width: 460px;
+}
+.brief-start a,
+.brief-feedback a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.brief-text {
+  font-size: 17px;
+  line-height: 1.7;
+}
+/* 550px keeps 17px Geist within 75 characters a line. */
+.brief-text :is(h1, h2, h3, h4, p, ul, ol, blockquote) {
+  max-width: 550px;
+}
+.brief-text :is(ul, ol) {
+  max-width: 526px;
+}
+.brief-text :is(p, li) {
+  line-height: 1.7;
+}
+.brief-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  max-width: 550px;
+  margin: 40px 0 16px;
+}
+.brief-section h2 {
+  margin: 0;
+}
+.brief-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.brief-done[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand-dark);
+}
+
+.brief-code {
+  margin: 0 0 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e1e1e;
+  font-size: 13px;
+}
+.brief-code figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #3a3a3a;
+  color: #b5b5b5;
+  font-family: var(--font-geist-mono), monospace;
+}
+.brief-code figcaption button {
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid #5a5a5a;
+  border-radius: 6px;
+  color: #eee;
+}
+.brief-code :focus-visible {
+  outline: 2px solid #8fd3b0;
+  outline-offset: -3px;
+}
+
+#reference-solution {
+  margin-top: 40px;
+}
+#reference-solution .solution-panel {
+  margin-top: 0;
+}
+.brief-feedback {
+  margin-top: 40px;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.brief-nav {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  position: sticky;
+  top: 100px;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: 4px;
+  font-size: 13px;
+}
+.brief-nav > button {
+  display: none;
+}
+.brief-nav p {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.brief-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid var(--line);
+  color: var(--quiet);
+}
+.brief-nav a:hover {
+  color: var(--ink);
+}
+.brief-nav a[aria-current] {
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+.brief-nav small {
+  flex-shrink: 0;
+  color: var(--brand);
+  font-weight: 400;
+}
+.brief-nav ul + ul {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.brief-nav ul + ul a:not([aria-current]) {
+  border-color: transparent;
+}
+
+@media (max-width: 1023px) {
+  /* Clears the header and the section bar below it. */
+  html:has(.brief-page) {
+    scroll-padding-top: 140px;
+  }
+  .brief-page {
+    display: block;
+    padding-top: 28px;
+  }
+  .brief-nav {
+    top: 74px;
+    z-index: 30;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 28px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+  }
+  .brief-nav > button {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    text-align: left;
+    /* The stuck bar sits inside the scroll padding; without this, focusing it
+       scrolls the page back. */
+    scroll-margin-top: -72px;
+  }
+  .brief-nav > button span {
+    white-space: nowrap;
+  }
+  .brief-nav > button strong {
+    margin-left: auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--brand);
+  }
+  .brief-nav > div {
+    display: none;
+    position: absolute;
+    inset-inline: -1px;
+    top: calc(100% + 4px);
+    max-height: calc(100dvh - 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 12px 32px #292b2526;
+  }
+  .brief-nav > div[data-open='true'] {
+    display: block;
+  }
+  .brief-nav p {
+    margin-block: 8px;
+  }
+  .brief-nav a {
+    min-height: 44px;
+  }
+}
+/* Above 780px the header is 82px tall, so the bar sticks lower. */
+@media (min-width: 781px) and (max-width: 1023px) {
+  html:has(.brief-page) {
+    scroll-padding-top: 154px;
+  }
+  .brief-nav {
+    top: 88px;
+  }
+  .brief-nav > div {
+    max-height: calc(100dvh - 164px);
+  }
+}
+@media (max-width: 700px) {
+  .brief-text {
+    font-size: 16px;
+  }
+  .brief-head h1 {
+    margin-top: 4px;
+  }
+  .brief-crumbs a,
+  .brief-start a,
+  .brief-feedback a,
+  .brief-done,
+  .brief-code figcaption button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .brief-page .solution-panel :is(button, summary) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* Flex would swallow the spaces around inline code in a heading. */
+  .brief-text :is(h2, h3) a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+}
+@media (scripting: none) {
+  .brief-done,
+  .brief-nav > button,
+  .brief-code figcaption button {
+    display: none;
+  }
+  .brief-nav {
+    position: static;
+  }
+  .brief-nav > div {
+    display: block;
+    position: static;
+    box-shadow: none;
+    border: 0;
+    max-height: none;
+  }
+}

@@ -1,23 +1,12 @@
-import React, { ReactNode } from 'react';
+import React, { isValidElement, ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { Components } from 'react-markdown';
-import { useToc } from './TocContext';
-import TableOfContents from './TableOfContents';
-
-// Helper function to generate heading IDs
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '') // Remove special characters
-    .replace(/[\s_-]+/g, '-') // Replace spaces and underscores with hyphens
-    .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
-}
+import CodeBlock from './CodeBlock';
+import { slugify } from '@/lib/toc-utils';
 
 // Helper function to extract text content from React children
-function getTextContent(children: ReactNode): string {
+export function getTextContent(children: ReactNode): string {
   if (typeof children === 'string') {
     return children;
   }
@@ -32,140 +21,56 @@ function getTextContent(children: ReactNode): string {
   return '';
 }
 
-// React components for headings
-function H1Component({
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  const textContent = getTextContent(children);
-  const id = slugify(textContent);
-  return (
-    <h1
-      id={id}
-      className="text-3xl font-bold text-foreground mb-6 mt-8 scroll-mt-8"
-      {...props}
-    >
-      <Link
-        href={`#${id}`}
-        className="no-underline hover:underline text-foreground"
-      >
-        {children}
-      </Link>
-    </h1>
-  );
-}
-
-function H2Component({
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  const textContent = getTextContent(children);
-  const id = slugify(textContent);
-  const isTableOfContents = textContent
-    .toLowerCase()
-    .includes('table of contents');
-  const { headings } = useToc();
-
-  return (
-    <>
-      <h2
-        id={id}
-        className="text-2xl font-semibold text-foreground mb-4 mt-8 scroll-mt-8"
-        {...props}
-      >
+// A heading links to itself, so its address can be shared.
+function heading(Tag: 'h1' | 'h2' | 'h3' | 'h4', classes: string) {
+  return function Heading({
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLHeadingElement>) {
+    const id = slugify(getTextContent(children));
+    return (
+      <Tag id={id} className={`text-foreground ${classes}`} {...props}>
         <Link
           href={`#${id}`}
           className="no-underline hover:underline text-foreground"
         >
           {children}
         </Link>
-      </h2>
-      {isTableOfContents && <TableOfContents headings={headings} />}
-    </>
-  );
-}
-
-function H3Component({
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  const textContent = getTextContent(children);
-  const id = slugify(textContent);
-  return (
-    <h3
-      id={id}
-      className="text-xl font-semibold text-foreground mb-3 mt-6 scroll-mt-8"
-      {...props}
-    >
-      <Link
-        href={`#${id}`}
-        className="no-underline hover:underline text-foreground"
-      >
-        {children}
-      </Link>
-    </h3>
-  );
-}
-
-function H4Component({
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  const textContent = getTextContent(children);
-  const id = slugify(textContent);
-  return (
-    <h4
-      id={id}
-      className="text-lg font-semibold text-foreground mb-2 mt-4 scroll-mt-8"
-      {...props}
-    >
-      <Link
-        href={`#${id}`}
-        className="no-underline hover:underline text-foreground"
-      >
-        {children}
-      </Link>
-    </h4>
-  );
-}
-
-function CodeComponent({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<'code'>) {
-  const match = /language-(\w+)/.exec(className || '');
-
-  if (match) {
-    return (
-      <SyntaxHighlighter
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        style={vscDarkPlus as any}
-        language={match[1]}
-        PreTag="div"
-        className="rounded-lg mb-6"
-      >
-        {String(children).replace(/\n$/, '')}
-      </SyntaxHighlighter>
+      </Tag>
     );
-  }
+  };
+}
 
+function CodeComponent(props: React.ComponentProps<'code'>) {
   return (
     <code
       className="bg-secondary px-2 py-1 rounded text-sm font-mono text-secondary-foreground border border-border"
       {...props}
-    >
-      {children}
-    </code>
+    />
+  );
+}
+
+// Fenced blocks arrive as a <pre> around one <code>; inline code never does.
+function PreComponent({ children }: React.ComponentProps<'pre'>) {
+  const { className, children: code } = isValidElement<
+    React.ComponentProps<'code'>
+  >(children)
+    ? children.props
+    : { className: '', children };
+  return (
+    <CodeBlock
+      code={getTextContent(code).replace(/\n$/, '')}
+      language={/language-([\w+-]+)/.exec(className ?? '')?.[1] ?? 'text'}
+    />
   );
 }
 
 const MDXComponents: Components = {
   // Headings
-  h1: H1Component,
-  h2: H2Component,
-  h3: H3Component,
-  h4: H4Component,
+  h1: heading('h1', 'text-3xl font-bold mb-6 mt-8'),
+  h2: heading('h2', 'text-2xl font-semibold mb-4 mt-8'),
+  h3: heading('h3', 'text-xl font-semibold mb-3 mt-6'),
+  h4: heading('h4', 'text-lg font-semibold mb-2 mt-4'),
 
   // Text elements
   p: ({ children, ...props }) => (
@@ -239,15 +144,7 @@ const MDXComponents: Components = {
   // Code
   code: CodeComponent,
 
-  // Pre (for code blocks without language)
-  pre: ({ children, ...props }) => (
-    <pre
-      className="bg-transparent text-foreground rounded-lg mb-6 overflow-x-auto text-sm"
-      {...props}
-    >
-      {children}
-    </pre>
-  ),
+  pre: PreComponent,
 
   // Blockquote
   blockquote: ({ children, ...props }) => (
@@ -261,7 +158,12 @@ const MDXComponents: Components = {
 
   // Tables
   table: ({ children, ...props }) => (
-    <div className="overflow-x-auto mb-6">
+    <div
+      className="overflow-x-auto mb-6"
+      tabIndex={0}
+      role="group"
+      aria-label="Table"
+    >
       <table
         className="min-w-full divide-y divide-border border border-border rounded-lg"
         {...props}
