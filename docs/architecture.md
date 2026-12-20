@@ -64,8 +64,9 @@ When changing it, update `public/logo.svg`, `public/icons/`, `app/icon.svg`,
 and `app/api/og/route.tsx` together; regenerate PNG/ICO assets from their SVG
 sources and save `public/og.png` again.
 
-Challenge level badges use the colors below; none uses a gradient. The difficulty
-menu's chevrons use `--brand` and the share image's use mint `#a5d6b9`.
+Challenge level badges use the colors below; none uses a gradient. The library's
+level buttons draw their chevrons in `--brand` and the share image's use mint
+`#a5d6b9`.
 
 | Level        | Fill      | Words     | Border    |
 | ------------ | --------- | --------- | --------- |
@@ -134,7 +135,7 @@ The library page reads the same summaries through `lib/challenges.ts` on each re
 
 The Prisma CLI has its own configuration in `prisma.config.ts`. It reads the process environment so client generation can run without requiring a database connection, while migration commands still require a configured URL. This is why the local-development guide explicitly exports the development URL before applying migrations.
 
-Versioned migrations describe schema changes. They are distinct from content records and from the browser-test fixtures. A successful migration proves the schema was updated, not that the production catalog was imported.
+Versioned migrations describe schema changes. They are distinct from content records and from the browser-test seed data. A successful migration proves the schema was updated, not that the production catalog was imported.
 
 ## Documentation rendering
 

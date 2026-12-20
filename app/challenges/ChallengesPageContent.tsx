@@ -44,7 +44,9 @@ export default function ChallengesPageContent({
   const update = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(window.location.search);
     for (const [key, value] of Object.entries(changes)) {
-      if (!value || value === 'All' || value === 'easiest') next.delete(key);
+      // Default choices stay out of the address; a search is kept as typed.
+      if (!value || (key !== 'search' && /^(All|easiest)$/.test(value)))
+        next.delete(key);
       else next.set(key, value);
     }
     const text = next.toString();

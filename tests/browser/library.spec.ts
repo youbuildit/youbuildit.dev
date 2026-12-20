@@ -55,6 +55,13 @@ test('a phone gets roomy controls and cards, never the list', async ({
       );
     })
   ).toBe(true);
+  // The height a phone leaves with the browser's bars showing.
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.getByRole('button', { name: 'All categories' }).click();
+  // Measured before the click, which would scroll a cut-off item into reach.
+  await expect(page.getByRole('menu')).toBeInViewport({ ratio: 1 });
+  await page.getByRole('menuitem', { name: 'Web Development' }).click();
+  await expect(page).toHaveURL(/category=Web\+Development/);
   await page.getByRole('searchbox').fill('antidisestablishment'.repeat(8));
   await expect(page.getByText('No challenges found')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
@@ -66,6 +73,13 @@ test('a phone gets roomy controls and cards, never the list', async ({
 // level, sort and view stay in the address.
 test('choices narrow the list and survive a reload', async ({ page }) => {
   await page.goto('/challenges');
+  // Typed, not filled: phones capitalize the first letter, and "All" or
+  // "easiest" are also default choices.
+  for (const words of ['Allocator', 'easiest']) {
+    await page.getByRole('searchbox').fill('');
+    await page.getByRole('searchbox').pressSequentially(words, { delay: 50 });
+    await expect(page.getByRole('searchbox')).toHaveValue(words);
+  }
   await page.getByRole('searchbox').fill('  networking ');
   await expect(cards(page)).toHaveCount(6);
   await expect(page.getByRole('status')).toHaveText('6 challenges');

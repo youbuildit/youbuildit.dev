@@ -43,7 +43,8 @@ export function FilterDropdown({
         <ChevronDown className="h-4 w-4 shrink-0 opacity-50 transition-transform" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className="min-w-[var(--radix-dropdown-menu-trigger-width)]"
+        // A list taller than the room beside its button scrolls inside it.
+        className="max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto"
         align="start"
       >
         {options.map(option => (
