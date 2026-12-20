@@ -1,38 +1,11 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import catalog from './catalog.json' with { type: 'json' };
 
 const levels = ['Beginner', 'Intermediate', 'Advanced'];
 
-// Published titles and levels, among them those that crowded their badge.
-const challenges = [
-  ['build-your-own-tail', 'Build Your Own tail Tool', 'Beginner'],
-  ['build-your-own-csv-parser', 'Build Your Own CSV Parser', 'Intermediate'],
-  ['build-your-own-sqlite', 'Build Your Own SQLite Clone', 'Advanced'],
-  ['build-your-own-websocket', 'Build Your Own WebSocket Server', 'Advanced'],
-  ['build-your-own-xml-parser', 'Build Your Own XML Parser', 'Advanced'],
-  ['build-your-own-shell', 'Build Your Own Shell', 'Advanced'],
-  ['build-your-own-awk', 'Build Your Own awk Tool', 'Advanced'],
-  [
-    'build-your-own-memory-allocator',
-    'Build Your Own Memory Allocator',
-    'Advanced',
-  ],
-].map(([slug, title, difficulty]) => ({
-  slug,
-  title,
-  difficulty,
-  summary: title,
-  category: 'Command Line',
-  skills: ['Parsing'],
-  estimatedTime: '3-4 hours',
-  hasSolution: false,
-}));
-
-test.beforeEach(async ({ page }) => {
-  await page.route('**/api/challenges', route =>
-    route.fulfill({ json: challenges })
-  );
-});
+// The seed holds the public catalog and one test fixture.
+const published = catalog.length + 1;
 
 // Intent: a title and its badge never touch.
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
@@ -42,7 +15,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/challenges');
     const cards = page.locator('a[href^="/challenge/"]:has(h3)');
-    await expect(cards).toHaveCount(challenges.length);
+    await expect(cards).toHaveCount(published);
     const gaps = await cards.evaluateAll(
       (links, names) =>
         links.map(link => {
@@ -71,7 +44,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
 test('the library badges pass the contrast check', async ({ page }) => {
   await page.goto('/challenges');
   await expect(page.locator('a[href^="/challenge/"]:has(h3)')).toHaveCount(
-    challenges.length
+    published
   );
   const results = await new AxeBuilder({ page })
     .withRules(['color-contrast'])
@@ -86,19 +59,18 @@ test('the library badges pass the contrast check', async ({ page }) => {
   };
   expect(results.violations).toEqual([]);
   expect(await badges(results.incomplete)).toEqual([]);
-  expect(await badges(results.passes)).toHaveLength(challenges.length);
+  expect(await badges(results.passes)).toHaveLength(published);
 });
 
-// Intent: filters carry the chevrons, and quick search
-// drops them at 600px and under so all four filters fit a phone.
+// Intent: filters carry the chevrons, and phones drop them, in the library
+// and at 600px and under in quick search, so all the filters fit.
 test('the difficulty filters draw the level chevrons', async ({ page }) => {
   await page.goto('/challenges');
-  await page.getByRole('button', { name: 'All Difficulties' }).click();
+  const library = page.getByRole('group', { name: 'Challenge level' });
   for (const [index, level] of levels.entries())
     await expect(
-      page.getByRole('menuitem', { name: level }).locator('svg path')
+      library.getByRole('button', { name: level }).locator('svg path')
     ).toHaveCount(index + 1);
-  await page.keyboard.press('Escape');
   await page.keyboard.press('Control+k');
   const filters = page.getByRole('group', { name: 'Challenge difficulty' });
   for (const [index, level] of levels.entries())
@@ -107,6 +79,7 @@ test('the difficulty filters draw the level chevrons', async ({ page }) => {
     ).toHaveCount(index + 1);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(filters.locator('svg:visible')).toHaveCount(0);
+  await expect(library.locator('svg:visible')).toHaveCount(0);
   await expect(
     filters.getByRole('button', { name: 'Advanced' })
   ).toBeInViewport({ ratio: 1 });

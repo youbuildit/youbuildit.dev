@@ -12,7 +12,7 @@ The platform gives you a project brief and, for some challenges, an implementati
 
 ## Choose a challenge
 
-Open the [challenge library](https://youbuildit.vercel.app/challenges). Search by title, description, or skill, then narrow the results with the category and difficulty filters. The homepage also offers difficulty-based entry points and a small selection of projects.
+Open the [challenge library](https://youbuildit.vercel.app/challenges). Search by title, description, category, or skill, then narrow the results with the category menu and level buttons. The library starts with the easiest challenges; the sort menu changes the order. The homepage also offers difficulty-based entry points and a small selection of projects.
 
 | If you want to…                                       | A useful starting point                                |
 | ----------------------------------------------------- | ------------------------------------------------------ |

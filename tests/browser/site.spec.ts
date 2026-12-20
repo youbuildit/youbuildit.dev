@@ -110,7 +110,7 @@ test('search reports failure, recovers, filters and restores focus', async ({
   );
   await page.goto('/');
   const trigger = page.getByRole('button', {
-    name: 'Search challenges',
+    name: 'Search ⌘ K',
     exact: true,
   });
   await trigger.focus();
@@ -268,6 +268,8 @@ test('homepage guides visitors into filtered challenges', async ({ page }) => {
     .locator('.discovery-card[href="/challenges?difficulty=Advanced"]')
     .click();
   await expect(page).toHaveURL('/challenges?difficulty=Advanced');
+  await expect(page.getByRole('link', { name: /Docker/ })).toBeVisible();
+  await page.getByRole('searchbox').fill('no matching challenge');
   await expect(
     page.getByText('No challenges found', { exact: true })
   ).toBeVisible();
@@ -293,7 +295,7 @@ test('documentation search, mobile drawer and copy controls work', async ({
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/docs/api');
   await page
-    .getByRole('button', { name: 'Search documentation', exact: true })
+    .getByRole('button', { name: 'Search docs ⌘ K', exact: true })
     .click();
   const dialog = page.getByRole('dialog', { name: 'Search documentation' });
   await dialog.getByRole('searchbox').fill('architecture');

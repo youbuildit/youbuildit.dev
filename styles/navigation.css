@@ -304,3 +304,13 @@ kbd {
   gap: 7px;
   align-items: center;
 }
+@media (max-width: 780px) {
+  .brand,
+  .header-search-trigger,
+  .menu-toggle,
+  .close-overlay {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}

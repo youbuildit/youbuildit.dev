@@ -140,6 +140,10 @@
   background: var(--brand-light);
   box-shadow: inset 3px 0 var(--brand);
 }
+/* --quiet is under 4.5 to 1 on the highlight. */
+.search-result[aria-selected='true'] .search-result-copy > span {
+  color: #5a5e54;
+}
 .search-footer {
   display: flex;
   align-items: center;
@@ -180,6 +184,7 @@
     gap: 0;
   }
   .search-filters button {
+    min-height: 44px;
     padding-inline: 10px;
   }
   /* The chevrons would push the last filter off a phone. */

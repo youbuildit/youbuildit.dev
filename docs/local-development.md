@@ -62,7 +62,7 @@ Migrations create the schema; they do not copy the public catalog. A successful 
 
 For content-related development, use your own development dataset. You can inspect or create a local record with `bunx prisma studio` while the development URL is exported. A basic `Challenge` needs a unique `slug`, a title and summary, a difficulty, category, skills, estimated time, and Markdown content. Set `published` to true to make it visible; leave `hasSolution` false unless you also provide solution files.
 
-Do not use `scripts/seed-browser.ts` as a production importer. It intentionally accepts only a database named `youbuildit_test` and creates clearly labeled automation fixtures. The public catalog and your local test fixtures are different datasets.
+Do not use `scripts/seed-browser.ts` as a production importer. It intentionally accepts only a database named `youbuildit_test`. It loads the public challenge titles and summaries from `tests/browser/catalog.json` with placeholder briefs, except the JSON parser, which gets a sample brief from `tests/fixtures/`. It also adds a clearly labeled automation fixture. That data is not the public catalog.
 
 ## Start the website
 
@@ -108,7 +108,7 @@ Stop the development server before starting the production preview on the same p
 
 Documentation content is read from `docs/` during page generation. Code fences receive syntax highlighting in the generated page, and Mermaid fences render as diagrams with an expandable source fallback. Rebuild the production preview after changing Markdown; a running production server does not behave like the development server's live reload.
 
-For browser checks, run `bunx playwright install chromium` once inside Flox, then `bun run verify:browser`. That command creates a separate temporary PostgreSQL cluster, applies migrations, verifies schema consistency, seeds the test fixtures, builds, and runs Playwright. It stops the temporary database afterward. See [Contributing](contributing.md) for the full workflow.
+For browser checks, run `bunx playwright install chromium` once inside Flox, then `bun run verify:browser`. That command creates a separate temporary PostgreSQL cluster, applies migrations, verifies schema consistency, seeds the test data, builds, and runs Playwright. It stops the temporary database afterward. See [Contributing](contributing.md) for the full workflow.
 
 ## Stop local services
 

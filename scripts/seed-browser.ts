@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, type Difficulty } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import catalog from '../tests/browser/catalog.json';
 
 const connectionString = process.env.PRISMA_DATABASE_URL;
 if (
@@ -17,6 +18,22 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString }),
 });
 try {
+  // The public library as its list endpoint returned it, newest first. Briefs
+  // and solution files are left out, so no entry claims a solution.
+  await prisma.challenge.createMany({
+    skipDuplicates: true,
+    data: catalog.map((challenge, index) => ({
+      slug: challenge.slug,
+      title: challenge.title,
+      summary: challenge.summary,
+      difficulty: challenge.difficulty.toUpperCase() as Difficulty,
+      category: challenge.category,
+      skills: challenge.skills,
+      estimatedTime: challenge.estimatedTime,
+      content: `## The challenge\n\n${challenge.summary}`,
+      createdAt: new Date(Date.UTC(2025, 0, 1) - index * 60_000),
+    })),
+  });
   await prisma.challenge.upsert({
     where: { slug: 'browser-test-word-counter' },
     update: {},
@@ -44,9 +61,11 @@ try {
     },
   });
   // A published brief, for checks that need real prose and long code lines.
+  const brief = readFileSync('tests/fixtures/json-parser.md', 'utf8');
   await prisma.challenge.upsert({
     where: { slug: 'build-your-own-json-parser' },
-    update: {},
+    // The catalog above already holds this entry; only its brief changes.
+    update: { content: brief },
     create: {
       slug: 'build-your-own-json-parser',
       title: 'Test fixture: JSON parser',
@@ -56,7 +75,7 @@ try {
       category: 'Parsing',
       skills: ['Parsing', 'Data Structures', 'Recursion', 'Error Handling'],
       estimatedTime: '4-6 hours',
-      content: readFileSync('tests/fixtures/json-parser.md', 'utf8'),
+      content: brief,
     },
   });
 } finally {

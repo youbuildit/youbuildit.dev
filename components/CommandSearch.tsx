@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 import { useChallenges } from '@/hooks/useChallenges';
+import { matchesChallenge } from '@/lib/library';
 import DifficultyTag from '@/components/ui/DifficultyTag';
 import LevelMark from '@/components/ui/LevelMark';
 
@@ -27,9 +28,7 @@ export default function CommandSearch({
   const matches = challenges.filter(
     challenge =>
       (difficulty === 'Everything' || challenge.difficulty === difficulty) &&
-      `${challenge.title} ${challenge.summary} ${challenge.category} ${challenge.skills.join(' ')}`
-        .toLowerCase()
-        .includes(query.trim().toLowerCase())
+      matchesChallenge(challenge, query)
   );
   useEffect(() => {
     const element = dialog.current;

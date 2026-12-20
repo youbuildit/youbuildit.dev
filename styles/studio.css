@@ -47,7 +47,14 @@
     margin-left: auto;
     padding: 10px;
   }
-  .header-search-trigger span,
+  /* Out of sight, the words still name the button. */
+  .header-search-trigger span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   .header-search-trigger kbd {
     display: none;
   }

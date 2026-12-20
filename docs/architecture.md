@@ -64,8 +64,9 @@ When changing it, update `public/logo.svg`, `public/icons/`, `app/icon.svg`,
 and `app/api/og/route.tsx` together; regenerate PNG/ICO assets from their SVG
 sources and save `public/og.png` again.
 
-Challenge level badges use the colors below; none uses a gradient. The difficulty
-menu's chevrons use `--brand` and the share image's use mint `#a5d6b9`.
+Challenge level badges use the colors below; none uses a gradient. The library's
+level buttons draw their chevrons in `--brand` and the share image's use mint
+`#a5d6b9`.
 
 | Level        | Fill      | Words     | Border    |
 | ------------ | --------- | --------- | --------- |
@@ -126,13 +127,15 @@ The diagram shows the main relationships, not every schema field. File paths are
 
 The list endpoint selects summary fields instead of returning the complete brief and every solution file. The solution endpoint loads the associated files when requested. Keeping these operations separate avoids sending source archives to readers who are only browsing the library.
 
+The library page reads the same summaries through `lib/challenges.ts` on each request and sends the list with the HTML, so it is readable before JavaScript runs. Search, filters, sort order and view live in the page address.
+
 ## Database connections
 
 `lib/prisma.ts` constructs the client from `PRISMA_DATABASE_URL`. A direct PostgreSQL URL uses the PostgreSQL driver adapter; a Prisma URL uses Accelerate. Development reuses the client across module reloads to avoid creating a fresh connection client for each reload.
 
 The Prisma CLI has its own configuration in `prisma.config.ts`. It reads the process environment so client generation can run without requiring a database connection, while migration commands still require a configured URL. This is why the local-development guide explicitly exports the development URL before applying migrations.
 
-Versioned migrations describe schema changes. They are distinct from content records and from the browser-test fixtures. A successful migration proves the schema was updated, not that the production catalog was imported.
+Versioned migrations describe schema changes. They are distinct from content records and from the browser-test seed data. A successful migration proves the schema was updated, not that the production catalog was imported.
 
 ## Documentation rendering
 
