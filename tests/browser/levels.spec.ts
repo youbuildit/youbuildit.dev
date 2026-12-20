@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const levels = ['Beginner', 'Intermediate', 'Advanced'];
 
-// Published titles and levels, among them the two that touched their badge.
+// Published titles and levels, among them those that crowded their badge.
 const challenges = [
   ['build-your-own-tail', 'Build Your Own tail Tool', 'Beginner'],
   ['build-your-own-csv-parser', 'Build Your Own CSV Parser', 'Intermediate'],
@@ -11,6 +11,12 @@ const challenges = [
   ['build-your-own-websocket', 'Build Your Own WebSocket Server', 'Advanced'],
   ['build-your-own-xml-parser', 'Build Your Own XML Parser', 'Advanced'],
   ['build-your-own-shell', 'Build Your Own Shell', 'Advanced'],
+  ['build-your-own-awk', 'Build Your Own awk Tool', 'Advanced'],
+  [
+    'build-your-own-memory-allocator',
+    'Build Your Own Memory Allocator',
+    'Advanced',
+  ],
 ].map(([slug, title, difficulty]) => ({
   slug,
   title,
