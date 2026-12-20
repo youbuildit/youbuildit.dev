@@ -279,6 +279,18 @@
     min-height: 44px;
   }
 }
+/* Above 780px the header is 82px tall, so the bar sticks lower. */
+@media (min-width: 781px) and (max-width: 1023px) {
+  html:has(.brief-page) {
+    scroll-padding-top: 154px;
+  }
+  .brief-nav {
+    top: 88px;
+  }
+  .brief-nav > div {
+    max-height: calc(100dvh - 164px);
+  }
+}
 @media (max-width: 700px) {
   .brief-text {
     font-size: 16px;

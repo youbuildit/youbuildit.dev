@@ -51,7 +51,7 @@ for (const [width, size] of [
 
 // "Choosing a section moves focus to its heading"; the list replaces the
 // contents box; on phones one bar with the current section opens it.
-for (const width of [1440, 390]) {
+for (const width of [1440, 820, 390]) {
   test(`the section list leads to a section at ${width}px`, async ({
     page,
   }) => {
@@ -63,17 +63,21 @@ for (const width of [1440, 390]) {
       page.getByRole('heading', { name: 'Table of Contents' })
     ).toHaveCount(0);
     const bar = sections(page).getByRole('button', { name: 'On this page' });
-    if (width < 700) await bar.click();
+    if (width < 1024) await bar.click();
     const link = sections(page).getByRole('link', { name: 'Example Usage' });
     await link.click();
     const heading = page.getByRole('heading', { name: 'Example Usage' });
     await expect(heading).toBeFocused();
     await expect(heading).toBeInViewport();
-    if (width < 700) {
+    if (width < 1024) {
       await expect(link).toBeHidden();
       await expect(bar).toContainText('Example Usage');
       await expect(bar).toBeInViewport();
-      expect((await bar.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      const stuck = (await bar.boundingBox())!;
+      expect(stuck.height).toBeGreaterThanOrEqual(44);
+      // "Under the header": the header never covers the stuck bar.
+      const header = (await page.locator('.header-inner').boundingBox())!;
+      expect(stuck.y).toBeGreaterThanOrEqual(header.y + header.height);
       // Keyboard focus reaching the stuck bar must not move the reader.
       const place = await page.evaluate(() => window.scrollY);
       await bar.focus();
