@@ -1,76 +1,102 @@
 'use client';
 
-import React from 'react';
-import { HeadingData } from '@/lib/toc-utils';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useDoneSections } from '@/hooks/useDoneSections';
 
-interface TableOfContentsProps {
-  headings: HeadingData[];
+export interface Section {
+  id: string;
+  text: string;
 }
 
-export default function TableOfContents({ headings }: TableOfContentsProps) {
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
+export default function TableOfContents({
+  slug,
+  sections,
+  extras,
+}: {
+  slug: string;
+  sections: Section[];
+  extras: Section[];
+}) {
+  const all = [...sections, ...extras];
+  const ids = all.map(section => section.id).join(' ');
+  const [current, setCurrent] = useState(all[0]?.id);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const { done } = useDoneSections(slug);
+  const marked = sections.filter(section => done.includes(section.id)).length;
 
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 136; // Offset for fixed navbar
-      const elementPosition =
-        element.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - offset;
+  useEffect(() => {
+    const update = () => {
+      const padding =
+        parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop
+        ) || 0;
+      let reached = ids.split(' ')[0];
+      for (const id of ids.split(' ')) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= padding + 40)
+          reached = id;
+      }
+      setCurrent(reached);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [ids]);
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-
-      // Update URL without triggering navigation
-      window.history.pushState(null, '', `#${id}`);
-    }
+  // The browser still follows the link; this only brings focus along.
+  const choose = (id: string) => {
+    setOpen(false);
+    document.getElementById(id)?.focus({ preventScroll: true });
   };
-
-  if (headings.length === 0) {
-    return (
-      <div className="my-6 p-4 bg-secondary border border-border rounded-lg">
-        <p className="text-muted-foreground text-sm">
-          No headings found to generate table of contents.
-        </p>
-      </div>
-    );
-  }
+  const link = (section: Section) => (
+    <li key={section.id}>
+      <a
+        href={`#${section.id}`}
+        aria-current={current === section.id ? 'location' : undefined}
+        onClick={() => choose(section.id)}
+      >
+        <span>{section.text}</span>
+        {done.includes(section.id) && <small>Done</small>}
+      </a>
+    </li>
+  );
 
   return (
-    <div className="my-6 p-4 bg-secondary border border-border rounded-lg">
-      <nav className="space-y-2">
-        {headings.map((heading, index) => {
-          // Calculate indentation based on heading level
-          const indentClass = getIndentClass(heading.level);
-
-          return (
-            <div key={index} className={`${indentClass}`}>
-              <a
-                href={`#${heading.id}`}
-                onClick={e => handleClick(e, heading.id)}
-                className="text-[var(--brand)] hover:text-green-600 transition-colors hover:underline text-sm block py-1 cursor-pointer"
-              >
-                {heading.text}
-              </a>
-            </div>
-          );
-        })}
-      </nav>
-    </div>
+    <nav
+      className="brief-nav"
+      aria-label="On this page"
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls="brief-sections"
+        onClick={() => setOpen(!open)}
+      >
+        <span>On this page</span>
+        <strong>{all.find(section => section.id === current)?.text}</strong>
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <div id="brief-sections" data-open={open}>
+        <p>
+          On this page
+          {marked > 0 && `, ${marked} of ${sections.length} done`}
+        </p>
+        <ul>{sections.map(link)}</ul>
+        <ul>{extras.map(link)}</ul>
+      </div>
+    </nav>
   );
-}
-
-function getIndentClass(level: number): string {
-  switch (level) {
-    case 2:
-      return 'ml-0'; // h2 - no indent
-    case 3:
-      return 'ml-4'; // h3 - indent 1 level
-    case 4:
-      return 'ml-8'; // h4 - indent 2 levels
-    default:
-      return 'ml-0';
-  }
 }

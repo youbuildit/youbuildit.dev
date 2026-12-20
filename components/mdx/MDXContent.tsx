@@ -1,29 +1,33 @@
-'use client';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import MDXComponents, { getTextContent } from './MDXComponents';
+import DoneButton from './DoneButton';
+import { slugify } from '@/lib/toc-utils';
 
-import ReactMarkdown from 'react-markdown';
-import MDXComponents from './MDXComponents';
-import { TocProvider } from './TocContext';
-import {
-  extractHeadings,
-  hasTableOfContents,
-  filterTocHeadings,
-} from '@/lib/toc-utils';
+const Heading = MDXComponents.h2 as React.ElementType;
 
-interface MDXContentProps {
+export default function MDXContent({
+  content,
+  slug,
+}: {
   content: string;
-}
-
-export default function MDXContent({ content }: MDXContentProps) {
-  // Extract headings from content for table of contents
-  const allHeadings = extractHeadings(content);
-  const tocHeadings = filterTocHeadings(allHeadings);
-  const hasToc = hasTableOfContents(content);
-
+  slug: string;
+}) {
+  const components: Components = {
+    ...MDXComponents,
+    h2: ({ children }) => {
+      const title = getTextContent(children);
+      return (
+        <div className="brief-section">
+          <Heading tabIndex={-1}>{children}</Heading>
+          <DoneButton slug={slug} id={slugify(title)} title={title} />
+        </div>
+      );
+    },
+  };
   return (
-    <TocProvider headings={tocHeadings} hasTableOfContents={hasToc}>
-      <div className="prose prose-lg max-w-none">
-        <ReactMarkdown components={MDXComponents}>{content}</ReactMarkdown>
-      </div>
-    </TocProvider>
+    <ReactMarkdown components={components}>
+      {/* The page's section list takes the place of the brief's own contents. */}
+      {content.replace(/^#{1,6}[ \t]+.*table of contents.*$/gim, '')}
+    </ReactMarkdown>
   );
 }
