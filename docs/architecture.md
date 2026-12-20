@@ -64,6 +64,20 @@ When changing it, update `public/logo.svg`, `public/icons/`, `app/icon.svg`,
 and `app/api/og/route.tsx` together; regenerate PNG/ICO assets from their SVG
 sources and save `public/og.png` again.
 
+Challenge level badges use the colors below; none uses a gradient. The difficulty
+menu's chevrons use `--brand` and the share image's use mint `#a5d6b9`.
+
+| Level        | Fill      | Words     | Border    |
+| ------------ | --------- | --------- | --------- |
+| Beginner     | `#e0eee5` | `#1c573a` | `#b8d7bf` |
+| Intermediate | `#26754e` | `#ffffff` | `#26754e` |
+| Advanced     | `#28332c` | `#f5f8f1` | `#28332c` |
+
+A level is never shown by color alone: the logo's chevron is drawn once for
+Beginner, twice for Intermediate and three times for Advanced, always with the
+word. `LevelMark` draws the chevrons and `DifficultyTag` the badge. Filter
+controls and share images use the chevrons without the badge.
+
 ## Share images
 
 `/api/og` draws every share image in one 1200 x 630 layout with a solid

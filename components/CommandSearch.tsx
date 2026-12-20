@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 import { useChallenges } from '@/hooks/useChallenges';
+import DifficultyTag from '@/components/ui/DifficultyTag';
+import LevelMark from '@/components/ui/LevelMark';
 
 export default function CommandSearch({
   isOpen,
@@ -133,6 +135,7 @@ export default function CommandSearch({
               input.current?.focus({ preventScroll: true });
             }}
           >
+            <LevelMark level={value} />
             {value}
           </button>
         ))}
@@ -170,7 +173,7 @@ export default function CommandSearch({
                   <strong>{challenge.title}</strong>
                   <span>{challenge.summary}</span>
                 </span>
-                <small>{challenge.difficulty}</small>
+                <DifficultyTag difficulty={challenge.difficulty} />
               </button>
             ))}
             {!matches.length && (

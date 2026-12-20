@@ -27,31 +27,23 @@ describe('DifficultyTag', () => {
   it('should apply small size classes by default', () => {
     render(<DifficultyTag difficulty="Beginner" />);
     const tag = screen.getByText('Beginner');
-    expect(tag).toHaveClass('text-xs', 'px-2', 'py-1');
+    expect(tag).toHaveClass('text-xs', 'px-[9px]', 'py-[3px]');
   });
 
   it('should apply medium size classes when specified', () => {
     render(<DifficultyTag difficulty="Beginner" size="md" />);
     const tag = screen.getByText('Beginner');
-    expect(tag).toHaveClass('text-sm', 'px-3', 'py-1');
+    expect(tag).toHaveClass('text-sm', 'px-3', 'py-[3px]');
   });
 
-  it('should apply beginner color classes', () => {
-    const { container } = render(<DifficultyTag difficulty="Beginner" />);
-    const tag = container.querySelector('span');
-    expect(tag?.className).toContain('from-green-400');
-  });
-
-  it('should apply intermediate color classes', () => {
-    const { container } = render(<DifficultyTag difficulty="Intermediate" />);
-    const tag = container.querySelector('span');
-    expect(tag?.className).toContain('from-yellow-400');
-  });
-
-  it('should apply advanced color classes', () => {
-    const { container } = render(<DifficultyTag difficulty="Advanced" />);
-    const tag = container.querySelector('span');
-    expect(tag?.className).toContain('from-red-400');
+  // Intent: the level never rests on color alone.
+  it.each([
+    ['Beginner', 1],
+    ['Intermediate', 2],
+    ['Advanced', 3],
+  ] as const)('should draw the %s level as %i chevrons', (level, count) => {
+    const { container } = render(<DifficultyTag difficulty={level} />);
+    expect(container.querySelectorAll('svg path')).toHaveLength(count);
   });
 
   it('should render as motion span when animated', () => {

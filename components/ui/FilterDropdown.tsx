@@ -19,6 +19,7 @@ interface FilterDropdownProps {
   placeholder?: string;
   className?: string;
   icon?: React.ReactNode;
+  optionIcon?: (option: string) => React.ReactNode;
   triggerClassName?: string;
 }
 
@@ -34,6 +35,7 @@ export const FilterDropdown = React.forwardRef<
       placeholder = 'Select...',
       className,
       icon,
+      optionIcon,
       triggerClassName,
       ...props
     },
@@ -99,7 +101,10 @@ export const FilterDropdown = React.forwardRef<
                       setIsOpen(false);
                     }}
                   >
-                    <span>{option}</span>
+                    <span className="flex items-center gap-[7px]">
+                      {optionIcon?.(option)}
+                      {option}
+                    </span>
                     {value === option && (
                       <motion.div
                         initial={{ scale: 0, opacity: 0 }}

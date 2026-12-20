@@ -23,6 +23,10 @@ import {
 } from 'simple-icons';
 import Footer from '@/components/sections/Footer';
 import BuildScene from '@/components/sections/BuildScene';
+import DifficultyTag from '@/components/ui/DifficultyTag';
+import type { ClientChallenge } from '@/types/challenge';
+
+type Level = ClientChallenge['difficulty'];
 
 export default function Home() {
   return (
@@ -116,7 +120,7 @@ export default function Home() {
                   ][index]
                 }
               </span>
-              <span className="eyebrow">{level}</span>
+              <DifficultyTag difficulty={level as Level} />
               <h3>{title}</h3>
               <p>{description}</p>
               <span className="card-action">{action}</span>
@@ -189,7 +193,9 @@ export default function Home() {
                   )}
                 </span>
                 <div className="challenge-meta">
-                  <span>{level}</span>
+                  <span>
+                    <DifficultyTag difficulty={level as Level} />
+                  </span>
                   <span>
                     <Clock size={13} aria-hidden="true" /> {time}
                   </span>

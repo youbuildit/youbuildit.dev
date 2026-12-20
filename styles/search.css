@@ -80,6 +80,9 @@
   overflow-x: auto;
 }
 .search-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 8px 12px;
   min-height: 40px;
   border-radius: 999px;
@@ -133,10 +136,6 @@
   color: var(--quiet);
   line-height: 1.6;
 }
-.search-result small {
-  color: var(--brand);
-  font-size: 11px;
-}
 .search-result[aria-selected='true'] {
   background: var(--brand-light);
   box-shadow: inset 3px 0 var(--brand);
@@ -182,6 +181,10 @@
   }
   .search-filters button {
     padding-inline: 10px;
+  }
+  /* The chevrons would push the last filter off a phone. */
+  .search-filters svg {
+    display: none;
   }
   .search-results {
     padding-inline: 6px;

@@ -1,14 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import LevelMark from './LevelMark';
 
+// Fill, words and border for each level; docs/architecture.md lists them.
 const difficultyColors = {
-  Beginner:
-    'bg-gradient-to-r from-green-400 to-green-600 text-white dark:bg-green-800 dark:text-green-100 dark:border-green-600',
-  Intermediate:
-    'bg-gradient-to-r from-yellow-400 to-yellow-600 text-white dark:bg-orange-800 dark:text-orange-100 dark:border-orange-600',
-  Advanced:
-    'bg-gradient-to-r from-red-400 to-red-600 text-white dark:bg-red-800 dark:text-red-100 dark:border-red-600',
+  Beginner: 'border-[#b8d7bf] bg-[var(--brand-light)] text-[var(--brand-dark)]',
+  Intermediate: 'border-[var(--brand)] bg-[var(--brand)] text-white',
+  Advanced: 'border-[#28332c] bg-[#28332c] text-[#f5f8f1]',
 };
 
 const isDifficulty = (
@@ -28,13 +27,23 @@ export default function DifficultyTag({
   size = 'sm',
   animated = false,
 }: DifficultyTagProps) {
-  const sizeClasses = size === 'sm' ? 'text-xs px-2 py-1' : 'text-sm px-3 py-1';
-  const baseClasses = `inline-flex items-center rounded-full font-medium ${sizeClasses}`;
+  const sizeClasses =
+    size === 'sm'
+      ? 'gap-1.5 px-[9px] py-[3px] text-xs'
+      : 'gap-[7px] px-3 py-[3px] text-sm';
+  const baseClasses = `inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border font-medium tracking-normal [font-family:var(--font-geist-sans),sans-serif] ${sizeClasses}`;
+
+  const content = (
+    <>
+      <LevelMark level={difficulty} height={size === 'sm' ? 10 : 12} />
+      {difficulty}
+    </>
+  );
 
   const className = `${baseClasses} ${
     isDifficulty(difficulty)
       ? `${difficultyColors[difficulty]}`
-      : 'bg-secondary text-secondary-foreground border border-border'
+      : 'border-border bg-secondary text-secondary-foreground'
   }`;
 
   if (animated) {
@@ -46,10 +55,10 @@ export default function DifficultyTag({
         }}
         transition={{ type: 'spring', damping: 15, stiffness: 300 }}
       >
-        {difficulty}
+        {content}
       </motion.span>
     );
   }
 
-  return <span className={className}>{difficulty}</span>;
+  return <span className={className}>{content}</span>;
 }
