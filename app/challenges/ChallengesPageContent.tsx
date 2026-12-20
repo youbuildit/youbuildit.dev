@@ -72,7 +72,7 @@ export default function ChallengesPageContent({
     ...new Set((challenges ?? []).map(challenge => challenge.category)),
   ].sort();
   const dropdown =
-    'h-[46px] w-full min-w-0 rounded-xl bg-card min-[601px]:w-auto min-[601px]:min-w-[140px]';
+    'h-[46px] max-w-full flex-auto rounded-xl bg-card min-[601px]:flex-none min-[601px]:min-w-[140px]';
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -101,8 +101,8 @@ export default function ChallengesPageContent({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-3 min-[601px]:flex">
-              <div className="relative col-span-2 flex-1">
+            <div className="flex flex-wrap gap-3 min-[601px]:flex-nowrap">
+              <div className="relative w-full min-[601px]:w-auto min-[601px]:flex-1">
                 <Search
                   className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
                   aria-hidden="true"

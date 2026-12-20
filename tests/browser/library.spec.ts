@@ -55,8 +55,10 @@ test('a phone gets roomy controls and cards, never the list', async ({
       );
     })
   ).toBe(true);
-  // The height a phone leaves with the browser's bars showing.
-  await page.setViewportSize({ width: 390, height: 664 });
+  // A narrower phone, at the height its browser's bars leave.
+  await page.setViewportSize({ width: 360, height: 664 });
+  const sorted = page.locator('button .truncate').last();
+  expect(await sorted.evaluate(e => e.scrollWidth - e.clientWidth)).toBe(0);
   await page.getByRole('button', { name: 'All categories' }).click();
   // Measured before the click, which would scroll a cut-off item into reach.
   await expect(page.getByRole('menu')).toBeInViewport({ ratio: 1 });
@@ -65,7 +67,7 @@ test('a phone gets roomy controls and cards, never the list', async ({
   await page.getByRole('searchbox').fill('antidisestablishment'.repeat(8));
   await expect(page.getByText('No challenges found')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    390
+    360
   );
 });
 
