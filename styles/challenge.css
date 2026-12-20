@@ -240,6 +240,9 @@
     gap: 12px;
     padding: 8px 16px;
     text-align: left;
+    /* The stuck bar sits inside the scroll padding; without this, focusing it
+       scrolls the page back. */
+    scroll-margin-top: -72px;
   }
   .brief-nav > button span {
     white-space: nowrap;

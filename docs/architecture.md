@@ -132,7 +132,7 @@ The list endpoint selects summary fields instead of returning the complete brief
 
 The Prisma CLI has its own configuration in `prisma.config.ts`. It reads the process environment so client generation can run without requiring a database connection, while migration commands still require a configured URL. This is why the local-development guide explicitly exports the development URL before applying migrations.
 
-Versioned migrations describe schema changes. They are distinct from content records and from the browser-test fixture. A successful migration proves the schema was updated, not that the production catalog was imported.
+Versioned migrations describe schema changes. They are distinct from content records and from the browser-test fixtures. A successful migration proves the schema was updated, not that the production catalog was imported.
 
 ## Documentation rendering
 

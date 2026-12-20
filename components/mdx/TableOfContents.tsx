@@ -61,7 +61,7 @@ export default function TableOfContents({
     };
   }, [ids]);
 
-  // The browser still follows the link; this only brings focus along.
+  // The browser still follows the link; this brings focus and the mark along.
   const choose = (id: string) => {
     setOpen(false);
     // Nothing scrolls, so nothing else would mark it, at the end of the page.

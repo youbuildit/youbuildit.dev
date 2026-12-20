@@ -56,6 +56,8 @@ for (const width of [1440, 390]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
+    // Jumps land at once, so a position read afterwards is settled.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(route);
     await expect(
       page.getByRole('heading', { name: 'Table of Contents' })
@@ -72,6 +74,10 @@ for (const width of [1440, 390]) {
       await expect(bar).toContainText('Example Usage');
       await expect(bar).toBeInViewport();
       expect((await bar.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      // Keyboard focus reaching the stuck bar must not move the reader.
+      const place = await page.evaluate(() => window.scrollY);
+      await bar.focus();
+      expect(await page.evaluate(() => window.scrollY)).toBe(place);
     } else await expect(link).toHaveAttribute('aria-current', 'location');
   });
 }
