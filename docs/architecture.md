@@ -126,6 +126,8 @@ The diagram shows the main relationships, not every schema field. File paths are
 
 The list endpoint selects summary fields instead of returning the complete brief and every solution file. The solution endpoint loads the associated files when requested. Keeping these operations separate avoids sending source archives to readers who are only browsing the library.
 
+The library page reads the same summaries through `lib/challenges.ts` on each request and sends the list with the HTML, so it is readable before JavaScript runs. Search, filters, sort order and view live in the page address.
+
 ## Database connections
 
 `lib/prisma.ts` constructs the client from `PRISMA_DATABASE_URL`. A direct PostgreSQL URL uses the PostgreSQL driver adapter; a Prisma URL uses Accelerate. Development reuses the client across module reloads to avoid creating a fresh connection client for each reload.

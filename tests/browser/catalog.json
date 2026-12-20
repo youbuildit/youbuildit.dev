@@ -1,0 +1,486 @@
+[
+  {
+    "slug": "build-your-own-tail",
+    "title": "Build Your Own tail Tool",
+    "summary": "Create a command-line tool for viewing the end of files and monitoring file changes. Learn about efficient reverse reading, file monitoring, and real-time data processing.",
+    "difficulty": "Beginner",
+    "category": "Command Line",
+    "skills": [
+      "File I/O",
+      "Text Processing",
+      "Command-Line Arguments",
+      "File Monitoring",
+      "Real-time Processing"
+    ],
+    "estimatedTime": "3-4 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-head",
+    "title": "Build Your Own head Tool",
+    "summary": "Create a command-line tool for viewing the beginning of files. Learn about file I/O, buffering, and efficient text processing.",
+    "difficulty": "Beginner",
+    "category": "Command Line",
+    "skills": [
+      "File I/O",
+      "Text Processing",
+      "Command-Line Arguments",
+      "Buffering Strategies"
+    ],
+    "estimatedTime": "2-3 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-xml-parser",
+    "title": "Build Your Own XML Parser",
+    "summary": "Create an XML parser that handles well-formed documents. Learn about tree data structures, parsing algorithms, and document validation.",
+    "difficulty": "Advanced",
+    "category": "Parsing",
+    "skills": [
+      "Parsing",
+      "Tree Data Structures",
+      "Document Processing",
+      "Validation"
+    ],
+    "estimatedTime": "6-8 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-websocket-server",
+    "title": "Build Your Own WebSocket Server",
+    "summary": "Create a WebSocket server that enables real-time bidirectional communication. Learn about WebSocket protocol, frame parsing, and real-time messaging.",
+    "difficulty": "Advanced",
+    "category": "Web Development",
+    "skills": [
+      "WebSocket Protocol",
+      "Real-time Communication",
+      "Network Programming",
+      "Event-driven Architecture"
+    ],
+    "estimatedTime": "6-8 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-sqlite-clone",
+    "title": "Build Your Own SQLite Clone",
+    "summary": "Create a lightweight relational database engine with SQL support. Learn about database internals, B-trees, query parsing, and transaction management.",
+    "difficulty": "Advanced",
+    "category": "Database",
+    "skills": [
+      "Database Systems",
+      "B-tree Data Structures",
+      "SQL Parsing",
+      "File Storage"
+    ],
+    "estimatedTime": "10-12 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-shell",
+    "title": "Build Your Own Shell",
+    "summary": "Implement a Unix shell from scratch. Gain hands-on experience with process management, command interpretation, and system calls.",
+    "difficulty": "Advanced",
+    "category": "Systems Programming",
+    "skills": ["Process Management", "Command Parsing", "Systems Programming"],
+    "estimatedTime": "8-10 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-rest-api-framework",
+    "title": "Build Your Own REST API Framework",
+    "summary": "Create a lightweight REST API framework with routing, middleware, and request handling. Learn about web frameworks, HTTP processing, and API design patterns.",
+    "difficulty": "Advanced",
+    "category": "Web Development",
+    "skills": [
+      "Web Frameworks",
+      "HTTP Protocol",
+      "Routing",
+      "Middleware Architecture"
+    ],
+    "estimatedTime": "6-8 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-regex-engine",
+    "title": "Build Your Own Regular Expression Engine",
+    "summary": "Create a regex engine that supports pattern matching, character classes, quantifiers, and groups. Learn about finite automata, parsing, and string algorithms.",
+    "difficulty": "Intermediate",
+    "category": "Parsing",
+    "skills": [
+      "Parsing",
+      "Finite Automata",
+      "String Algorithms",
+      "Compiler Theory"
+    ],
+    "estimatedTime": "6-8 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-redis",
+    "title": "Build Your Own Redis",
+    "summary": "Create an in-memory data store with key-value operations, persistence, and networking. Learn about data structures, network protocols, and database internals.",
+    "difficulty": "Intermediate",
+    "category": "Database",
+    "skills": [
+      "Data Structures",
+      "Network Programming",
+      "Database Systems",
+      "Concurrency"
+    ],
+    "estimatedTime": "6-8 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-programming-language",
+    "title": "Build Your Own Programming Language",
+    "summary": "Create a complete programming language with lexer, parser, and interpreter. Learn about language design, compilation theory, and runtime systems.",
+    "difficulty": "Advanced",
+    "category": "Compilers",
+    "skills": [
+      "Compiler Design",
+      "Language Theory",
+      "Abstract Syntax Trees",
+      "Interpreter Implementation"
+    ],
+    "estimatedTime": "12-15 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-ping",
+    "title": "Build Your Own ping Tool",
+    "summary": "Create a network connectivity testing tool using ICMP packets. Learn about network protocols, raw sockets, and packet construction.",
+    "difficulty": "Intermediate",
+    "category": "Networking",
+    "skills": [
+      "Network Programming",
+      "ICMP Protocol",
+      "Raw Sockets",
+      "Packet Analysis"
+    ],
+    "estimatedTime": "4-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-memory-allocator",
+    "title": "Build Your Own Memory Allocator",
+    "summary": "Create a custom memory allocator with efficient allocation and deallocation. Learn about memory management, heap algorithms, and system programming.",
+    "difficulty": "Advanced",
+    "category": "Systems Programming",
+    "skills": [
+      "Memory Management",
+      "System Programming",
+      "Algorithms",
+      "Performance Optimization"
+    ],
+    "estimatedTime": "8-10 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-load-balancer",
+    "title": "Build Your Own Load Balancer",
+    "summary": "Implement a simple load balancer to distribute network traffic across multiple servers. Dive into networking concepts, concurrency, and load-balancing strategies.",
+    "difficulty": "Advanced",
+    "category": "Networking",
+    "skills": ["Networking", "Concurrency", "Load Balancing", "Algorithms"],
+    "estimatedTime": "8-10 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-http-client",
+    "title": "Build Your Own HTTP Client",
+    "summary": "Create an HTTP client that handles requests, responses, redirects, cookies, and SSL/TLS. Learn about network protocols, state management, and web standards.",
+    "difficulty": "Intermediate",
+    "category": "Networking",
+    "skills": [
+      "Network Programming",
+      "HTTP Protocol",
+      "SSL/TLS",
+      "State Management"
+    ],
+    "estimatedTime": "5-7 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-git",
+    "title": "Build Your Own Git",
+    "summary": "Implement a distributed version control system with commits, branches, merging, and remote repositories. Learn about file systems, hashing, and distributed systems.",
+    "difficulty": "Advanced",
+    "category": "Version Control",
+    "skills": [
+      "File Systems",
+      "Hashing",
+      "Data Structures",
+      "Distributed Systems"
+    ],
+    "estimatedTime": "10-12 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-docker",
+    "title": "Build Your Own Docker",
+    "summary": "Implement a basic container runtime from scratch. Explore containerization concepts, Linux namespaces, cgroups, and system calls.",
+    "difficulty": "Advanced",
+    "category": "Systems Programming",
+    "skills": [
+      "Containerization",
+      "Linux Internals",
+      "Networking",
+      "System Calls"
+    ],
+    "estimatedTime": "8-10 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-dns-resolver",
+    "title": "Build Your Own DNS Resolver",
+    "summary": "Create a DNS resolver that can query name servers and cache results. Learn about network protocols, DNS packet format, and recursive resolution.",
+    "difficulty": "Advanced",
+    "category": "Networking",
+    "skills": ["Network Programming", "DNS Protocol", "Caching", "Binary Data"],
+    "estimatedTime": "6-8 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-database",
+    "title": "Build Your Own Database",
+    "summary": "Create a relational database with SQL parsing, B-tree indexes, transactions, and persistence. Learn about database internals, storage engines, and query optimization.",
+    "difficulty": "Advanced",
+    "category": "Database",
+    "skills": [
+      "Database Systems",
+      "Parsing",
+      "Data Structures",
+      "File Systems"
+    ],
+    "estimatedTime": "12-15 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-awk",
+    "title": "Build Your Own awk Tool",
+    "summary": "Create a pattern-scanning and data extraction language. Learn about text parsing, pattern-action programming, and field processing.",
+    "difficulty": "Advanced",
+    "category": "Text Processing",
+    "skills": [
+      "Text Processing",
+      "Pattern Matching",
+      "Programming Languages",
+      "Field Parsing"
+    ],
+    "estimatedTime": "8-10 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-web-server",
+    "title": "Build Your Own Web Server",
+    "summary": "Create a basic HTTP server to serve requests and responses. Learn about the HTTP protocol, socket programming, and concurrency.",
+    "difficulty": "Intermediate",
+    "category": "Web Development",
+    "skills": ["HTTP", "Socket Programming", "Concurrency"],
+    "estimatedTime": "4-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-wc-tool",
+    "title": "Build Your Own wc Tool",
+    "summary": "Create a command-line tool that counts words, lines, and characters in a file. Learn about file I/O and text processing.",
+    "difficulty": "Beginner",
+    "category": "Command Line",
+    "skills": ["File I/O", "Text Processing", "Command-Line Arguments"],
+    "estimatedTime": "2-4 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-sort",
+    "title": "Build Your Own sort Tool",
+    "summary": "Create a command-line tool for sorting text files with various comparison methods and output options. Learn about sorting algorithms, text processing, and data organization.",
+    "difficulty": "Intermediate",
+    "category": "Command Line",
+    "skills": [
+      "Sorting Algorithms",
+      "Text Processing",
+      "Command-Line Arguments",
+      "Memory Management"
+    ],
+    "estimatedTime": "4-5 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-sed",
+    "title": "Build Your Own sed Tool",
+    "summary": "Create a stream editor for filtering and transforming text. Learn about regular expressions, pattern matching, and text manipulation.",
+    "difficulty": "Intermediate",
+    "category": "Text Processing",
+    "skills": [
+      "Regular Expressions",
+      "Text Processing",
+      "Pattern Matching",
+      "Stream Processing"
+    ],
+    "estimatedTime": "5-7 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-ls",
+    "title": "Build Your Own ls Tool",
+    "summary": "Create a directory listing command-line tool. Learn about file system operations, directory traversal, and formatted output.",
+    "difficulty": "Beginner",
+    "category": "Command Line",
+    "skills": [
+      "File System Operations",
+      "Directory Traversal",
+      "Formatted Output",
+      "File Attributes"
+    ],
+    "estimatedTime": "2-4 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-json-parser",
+    "title": "Build Your Own JSON Parser",
+    "summary": "Implement a JSON parser from scratch. Dive deep into parsing techniques, recursive algorithms, and data structures.",
+    "difficulty": "Intermediate",
+    "category": "Parsing",
+    "skills": ["Parsing", "Data Structures", "Recursion", "Error Handling"],
+    "estimatedTime": "4-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-grep",
+    "title": "Build Your Own Grep Tool",
+    "summary": "Recreate the `grep` command to search for patterns in files. Explore regular expressions, file searching algorithms, and command-line arguments.",
+    "difficulty": "Intermediate",
+    "category": "Text Processing",
+    "skills": [
+      "Regular Expressions",
+      "File I/O",
+      "Command-Line",
+      "Arguments",
+      "Algorithms"
+    ],
+    "estimatedTime": "4-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-find",
+    "title": "Build Your Own find Tool",
+    "summary": "Create a command-line tool for searching files and directories with pattern matching and filtering options. Learn about filesystem traversal, pattern matching, and file operations.",
+    "difficulty": "Intermediate",
+    "category": "Command Line",
+    "skills": [
+      "File System Operations",
+      "Directory Traversal",
+      "Pattern Matching",
+      "Command-Line Arguments"
+    ],
+    "estimatedTime": "4-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-diff",
+    "title": "Build Your Own diff Tool",
+    "summary": "Create a command-line tool for comparing files and showing differences. Learn about diff algorithms, text processing, and change detection.",
+    "difficulty": "Intermediate",
+    "category": "Command Line",
+    "skills": [
+      "Algorithms",
+      "Text Processing",
+      "String Comparison",
+      "Data Structures"
+    ],
+    "estimatedTime": "5-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-cut",
+    "title": "Build Your Own cut Tool",
+    "summary": "Create a command-line tool for extracting fields and characters from text files. Learn about text processing, string manipulation, and data extraction techniques.",
+    "difficulty": "Beginner",
+    "category": "Command Line",
+    "skills": [
+      "Text Processing",
+      "String Manipulation",
+      "Command-Line Arguments",
+      "Data Extraction"
+    ],
+    "estimatedTime": "3-4 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-csv-parser",
+    "title": "Build Your Own CSV Parser",
+    "summary": "Implement a robust CSV parser that handles edge cases and different dialects. Learn about parsing techniques, state machines, and data validation.",
+    "difficulty": "Intermediate",
+    "category": "Parsing",
+    "skills": [
+      "Parsing",
+      "State Machines",
+      "Data Validation",
+      "File Processing"
+    ],
+    "estimatedTime": "4-6 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-cp",
+    "title": "Build Your Own cp Tool",
+    "summary": "Create a file and directory copying utility. Learn about file I/O operations, directory traversal, and preserving file attributes.",
+    "difficulty": "Intermediate",
+    "category": "Command Line",
+    "skills": [
+      "File I/O",
+      "Directory Operations",
+      "File Attributes",
+      "Error Handling"
+    ],
+    "estimatedTime": "3-5 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  },
+  {
+    "slug": "build-your-own-cat",
+    "title": "Build Your Own cat Tool",
+    "summary": "Create a command-line tool that displays file contents with various formatting options. Learn about file I/O, text processing, and command-line arguments.",
+    "difficulty": "Beginner",
+    "category": "Command Line",
+    "skills": [
+      "File I/O",
+      "Text Processing",
+      "Command-Line Arguments",
+      "Error Handling"
+    ],
+    "estimatedTime": "2-3 hours",
+    "hasSolution": true,
+    "solutionLanguage": "python"
+  }
+]

@@ -81,7 +81,6 @@ export default function Navbar() {
           <button
             className="header-search-trigger"
             onClick={search}
-            aria-label={isDocs ? 'Search documentation' : 'Search challenges'}
             aria-haspopup="dialog"
           >
             <Search size={17} />

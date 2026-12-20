@@ -1,6 +1,13 @@
 import { Metadata } from 'next';
 import { generateOpenGraphMetadata } from '@/lib/og-metadata';
-import { Suspense } from 'react';
+import StructuredData from '@/components/StructuredData';
+import {
+  generateCourseSchema,
+  generateBreadcrumbSchema,
+  combineSchemas,
+} from '@/lib/structured-data';
+import { getBaseUrl } from '@/lib/getBaseUrl';
+import { listChallenges } from '@/lib/challenges';
 import ChallengesPageContent from './ChallengesPageContent';
 
 export const metadata: Metadata = generateOpenGraphMetadata({
@@ -11,19 +18,28 @@ export const metadata: Metadata = generateOpenGraphMetadata({
   type: 'website',
 });
 
-export default function ChallengesPage() {
+// Read per request: a list built ahead of time would keep a failed read.
+export const dynamic = 'force-dynamic';
+
+export default async function ChallengesPage() {
+  const challenges = await listChallenges().catch(error => {
+    console.error('Error loading challenges:', error);
+    return null;
+  });
+  const baseUrl = getBaseUrl();
+
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-background flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--brand)] mx-auto mb-4" />
-            <p className="text-muted-foreground">Loading challenges...</p>
-          </div>
-        </div>
-      }
-    >
-      <ChallengesPageContent />
-    </Suspense>
+    <>
+      <StructuredData
+        data={combineSchemas([
+          generateCourseSchema(),
+          generateBreadcrumbSchema([
+            { name: 'Home', url: baseUrl },
+            { name: 'Challenges', url: `${baseUrl}/challenges` },
+          ]),
+        ])}
+      />
+      <ChallengesPageContent challenges={challenges} />
+    </>
   );
 }
