@@ -109,6 +109,8 @@ test('Back returns to the same place in a sorted library', async ({ page }) => {
   // A dispatched click leaves the page where it is; a real one may scroll.
   await card.dispatchEvent('click');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(title!);
+  // At once: a glide to the top would still be under way, and would follow Back.
+  expect(await page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
   await expect(page).toHaveURL('/challenges?sort=hardest');
   await expect
