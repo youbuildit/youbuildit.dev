@@ -1,16 +1,24 @@
-# <img src="public/logo.svg" width="36" height="36" alt="" align="absmiddle" /> You Build It
+# <img src="public/logo.svg" width="44" height="44" alt="" align="absmiddle" /> You Build It
+
+<p>
+  <a href="https://youbuildit.vercel.app"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner.png">
+    <img src="brand/banner.webp" width="800" alt="You Build It. Less watching, more building. A menu of six features, Search, Choose, Read, Tick off, Continue and Compare, beside the site, which plays each one.">
+  </picture></a>
+</p>
+
+<p>
+  <a href="app"><img src="https://img.shields.io/badge/Next.js%2016-site-A5D6B9?style=flat-square&labelColor=26754E&logo=nextdotjs&logoColor=A5D6B9" alt="Built with Next.js 16"></a>
+  <a href="components"><img src="https://img.shields.io/badge/React%2019-interface-A5D6B9?style=flat-square&labelColor=26754E&logo=react&logoColor=A5D6B9" alt="Interface in React 19"></a>
+  <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-strict-A5D6B9?style=flat-square&labelColor=26754E&logo=typescript&logoColor=A5D6B9" alt="Strict TypeScript"></a>
+  <a href="prisma/schema.prisma"><img src="https://img.shields.io/badge/PostgreSQL-database-A5D6B9?style=flat-square&labelColor=26754E&logo=postgresql&logoColor=A5D6B9" alt="Challenges in PostgreSQL"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Bun%201.3.11-tooling-A5D6B9?style=flat-square&labelColor=26754E&logo=bun&logoColor=A5D6B9" alt="Runs on Bun 1.3.11"></a>
+  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-A5D6B9?style=flat-square&labelColor=26754E" alt="Developed with Flox"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield-license-A5D6B9?style=flat-square&labelColor=26754E" alt="PolyForm Shield license"></a>
+  <a href="https://github.com/youbuildit/youbuildit.dev/releases"><img src="https://img.shields.io/github/v/release/youbuildit/youbuildit.dev?style=flat-square&label=release&labelColor=26754E&color=A5D6B9" alt="Latest release"></a>
+</p>
 
 Learn by building real applications. Explore free coding challenges, implement them in your own language, and compare available reference solutions. No account required.
-
-[![CI](https://github.com/youbuildit/youbuildit.dev/actions/workflows/test.yml/badge.svg)](https://github.com/youbuildit/youbuildit.dev/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/v/release/youbuildit/youbuildit.dev)](https://github.com/youbuildit/youbuildit.dev/releases)
-[![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Bun](https://img.shields.io/badge/Bun-1.3.11-292b25?logo=bun)](https://bun.sh)
-[![Flox](https://img.shields.io/badge/Flox-reproducible-26754e)](https://flox.dev)
-[![License](https://img.shields.io/badge/license-PolyForm_Shield-526447)](LICENSE)
-
-[![Less watching. More building.](public/og.png)](https://youbuildit.vercel.app)
 
 [Explore challenges](https://youbuildit.vercel.app/challenges) · [Documentation](docs/README.md) · [Contribute](docs/contributing.md)
 
