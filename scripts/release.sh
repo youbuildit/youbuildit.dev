@@ -39,8 +39,14 @@ else
   fi
 fi
 
-bellows verify --repository "$repository" --base origin/main --head HEAD --mode head --profile local
+bellows verify --repository "$repository" --base origin/main --head "$head" --mode head --profile local
 
-# gh creates the tag together with the release, so a failed run leaves no stray tag.
-gh release create "$tag" --repo "$repository" --target "$head" --title "$tag" --generate-notes
+# gh releases an existing tag whatever --target says, and Bellows takes minutes. Creating the
+# ref fails if the tag appeared meanwhile; only one already at the checked commit may go on.
+gh api "repos/$repository/git/refs" -f ref="refs/tags/$tag" -f sha="$head" --silent || {
+  # An annotated tag lists its commit last, on the ^{} line.
+  at="$(git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}" | tail -n 1 | cut -f 1)"
+  [[ "$at" == "$head" ]] || die "could not tag $head as $tag; nothing published"
+}
+gh release create "$tag" --repo "$repository" --verify-tag --title "$tag" --generate-notes
 echo "release: published $tag"

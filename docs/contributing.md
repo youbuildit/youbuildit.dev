@@ -17,7 +17,7 @@ bun run build
 
 The pre-commit hook runs `check`. Pre-push runs `verify:browser`: it creates a disposable PostgreSQL database, applies migrations, builds production, and runs browser checks. Installation enables the hooks through Husky. Formatting failures can be repaired with `bun run format`; review the resulting diff before committing.
 
-`check` covers formatting, ESLint, TypeScript, Markdown/link validation, Mermaid parsing, the line budget, and unit tests. Browser tests also check that diagrams render; they use an isolated PostgreSQL service seeded with the public challenge titles and summaries, under placeholder briefs, plus clearly labeled fixtures for the solution, ZIP and brief checks. Inside Flox, run `bunx playwright install chromium` once, then `bun run verify:browser`. This provisions a temporary PostgreSQL cluster and stops it afterward. Each run picks free ports for the database and the site, so two runs can share a computer; set `BROWSER_DB_PORT` and `BROWSER_PORT` to choose them. Set `TEST_DATABASE_URL` to reuse a dedicated `youbuildit_test` database. The seed refuses other database names.
+`check` covers formatting, ESLint, TypeScript, Markdown/link validation, Mermaid parsing, the line budget, and unit tests. Browser tests also check that diagrams render; they use an isolated PostgreSQL service seeded with the public challenge titles and summaries, under placeholder briefs, plus clearly labeled fixtures for the solution, ZIP and brief checks. Inside Flox, run `bunx playwright install chromium` once, then `bun run verify:browser`. This provisions a temporary PostgreSQL cluster and stops it afterward. Two runs at once need separate checkouts, because both build into `.next`. Each run picks free ports for the database and the site; set `BROWSER_DB_PORT` and `BROWSER_PORT` to choose them. Set `TEST_DATABASE_URL` to reuse a dedicated `youbuildit_test` database. The seed refuses other database names.
 
 ## Run the merge check
 
@@ -137,10 +137,15 @@ Merging changes nothing outside the repository: no release, database update or d
    ```bash
    export PRISMA_DATABASE_URL
    flox activate -- bun run db:deploy
+   ```
+
+   Whether it succeeded or failed, remove the address from your shell:
+
+   ```bash
    unset PRISMA_DATABASE_URL
    ```
 
-   Before going on, check that the database host Prisma printed is the live one.
+   If the update failed, stop here. Before going on, check that the database host Prisma printed is the live one.
 
 3. Deploy the site with a Vercel CLI that is signed in and linked to the existing project (`vercel link`).
 
@@ -158,4 +163,4 @@ A release is a numbered source snapshot, separate from going live. It needs the 
 scripts/release.sh
 ```
 
-The script requires a clean checkout at `origin/main`, runs Bellows on it, then creates the next patch tag and a GitHub release with generated notes. It publishes nothing if a check fails, and does nothing when that commit already has a release. No package is published.
+The script requires a clean checkout at `origin/main`, runs Bellows on it, then creates the next patch tag and a GitHub release with generated notes. It publishes nothing if a check fails, and does nothing when that commit already has a release. It also stops if the new tag appears at another commit while the checks run. If it fails after creating the tag, run it again. No package is published.

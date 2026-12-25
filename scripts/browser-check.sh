@@ -11,6 +11,8 @@ read -r free_web free_db < <(bun -e '
   db.stop();
 ')
 export BROWSER_PORT="${BROWSER_PORT:-$free_web}"
+# A server already on the port may be another checkout's build, so fail instead of testing it.
+export BROWSER_FRESH_SERVER=1
 db_port="${BROWSER_DB_PORT:-$free_db}"
 
 if [ -z "${TEST_DATABASE_URL:-}" ]; then
