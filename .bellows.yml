@@ -1,0 +1,24 @@
+# Local checks, run through this repository's Flox environment with Bellows.
+# There are no hosted workflows.
+# Before merging: bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local
+version: 1
+
+secrets:
+  mode: none
+
+profiles:
+  local:
+    executor: flox
+    checks:
+      install:
+        argv: [env, CI=true, bun, install, --frozen-lockfile]
+      check:
+        argv: [env, CI=true, bun, run, check]
+        needs: [install]
+      chromium:
+        argv: [env, CI=true, bunx, playwright, install, chromium]
+        needs: [install]
+      browser:
+        # Builds the site and tests it against a database it creates, seeds and removes.
+        argv: [env, CI=true, bun, run, 'verify:browser']
+        needs: [check, chromium]

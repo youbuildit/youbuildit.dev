@@ -150,7 +150,7 @@ test('the page says how to start and ends plainly', async ({ browser }) => {
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  await page.goto(`http://127.0.0.1:4318${route}`);
+  await page.goto(route);
   await expect(page.getByRole('main')).toContainText(
     'Build it in your own editor, in any language. No account, nothing to submit. Compare with the reference solution when yours works.'
   );
@@ -202,7 +202,7 @@ test('a long sample opens short and copies whole', async ({
   ).toBeInViewport();
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const bare = await plain.newPage();
-  await bare.goto(`http://127.0.0.1:4318${language}`);
+  await bare.goto(language);
   const whole = bare.locator('.brief-code', { hasText: 'class TokenType' });
   expect((await whole.locator('pre').boundingBox())!.height).toBeGreaterThan(
     5000

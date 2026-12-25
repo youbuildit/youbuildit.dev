@@ -15,11 +15,22 @@ bun run check
 bun run build
 ```
 
-The pre-commit hook uses the same `check` command as CI. Pre-push runs `verify:browser`: it creates a disposable PostgreSQL database, applies migrations, builds production, and runs browser checks. Installation enables the hooks through Husky. Formatting failures can be repaired with `bun run format`; review the resulting diff before committing.
+The pre-commit hook runs `check`. Pre-push runs `verify:browser`: it creates a disposable PostgreSQL database, applies migrations, builds production, and runs browser checks. Installation enables the hooks through Husky. Formatting failures can be repaired with `bun run format`; review the resulting diff before committing.
 
-CI uses the committed Flox environment and frozen Bun lockfile. It runs formatting, ESLint, TypeScript, Markdown/link validation, Mermaid parsing and browser rendering, the line budget, tests, and a production build. Browser tests use an isolated PostgreSQL service seeded with the public challenge titles and summaries, under placeholder briefs, plus clearly labeled fixtures for the solution, ZIP and brief checks. Inside Flox, run `bunx playwright install chromium` once, then `bun run verify:browser`. This provisions a temporary PostgreSQL cluster on port 55438 and stops it afterward. Set `TEST_DATABASE_URL` to reuse a dedicated `youbuildit_test` database. The seed refuses other database names.
+`check` covers formatting, ESLint, TypeScript, Markdown/link validation, Mermaid parsing, the line budget, and unit tests. Browser tests also check that diagrams render; they use an isolated PostgreSQL service seeded with the public challenge titles and summaries, under placeholder briefs, plus clearly labeled fixtures for the solution, ZIP and brief checks. Inside Flox, run `bunx playwright install chromium` once, then `bun run verify:browser`. This provisions a temporary PostgreSQL cluster and stops it afterward. Each run picks free ports for the database and the site, so two runs can share a computer; set `BROWSER_DB_PORT` and `BROWSER_PORT` to choose them. Set `TEST_DATABASE_URL` to reuse a dedicated `youbuildit_test` database. The seed refuses other database names.
 
-Dependabot proposes weekly dependency and Actions updates.
+## Run the merge check
+
+Before merging, a maintainer runs the merge check with Bellows on their own computer. Nothing runs on GitHub, so a pull request shows no check result. Anyone can run the same checks with `bun run check` and `bun run verify:browser`. A maintainer, with Flox and Bellows installed, runs this on the committed change:
+
+```bash
+git fetch origin
+bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local
+```
+
+It tests your commit as merged with `main`: a frozen install, `bun run check`, the Chromium install and `bun run verify:browser`, as `.bellows.yml` lists them. The maintainer merges only when it passes. Dependabot proposes weekly dependency updates, which need the same run.
+
+Bellows runs the change and its install scripts as you, on your own computer. Read an outside or dependency change, its scripts and lockfile included, before you check it out and run it.
 
 ## Keep code lean
 
@@ -29,13 +40,11 @@ Prefer deleting duplicate UI and sharing content over compressing readable code.
 
 ## Update documentation
 
-Edit the relevant Markdown page in `docs/`, with a title, description, and group in its front matter. Use relative `.md` links between pages; the website converts them to `/docs` routes. Use fenced `mermaid` blocks for diagrams. CI checks Markdown, local links, and diagram syntax.
+Edit the relevant Markdown page in `docs/`, with a title, description, and group in its front matter. Use relative `.md` links between pages; the website converts them to `/docs` routes. Use fenced `mermaid` blocks for diagrams. `bun run check` checks Markdown, local links, and diagram syntax.
 
-## Commit and release
+## Commit
 
 Use conventional commit prefixes such as `feat:`, `fix:`, `docs:`, or `ci:`. Keep the subject within 72 characters. Do not commit secrets or environment files.
-
-A successful CI run for a push to `main` triggers an automatic patch tag and a GitHub release with generated notes. The automation checks out the tested SHA and skips revisions that already have a release tag. Re-running it is safe. No package is published.
 
 ## Report a problem
 
@@ -54,9 +63,8 @@ flowchart TD
   Implement --> Local[Run shared checks]
   Local --> Browser[Verify affected browser journeys]
   Browser --> Review[Review the diff and submit a pull request]
-  Review --> CI[CI validates the revision]
-  CI --> Merge[Merge the reviewed change]
-  Merge --> Release[Release workflow tags successful main]
+  Review --> Bellows[Bellows verifies the revision]
+  Bellows --> Merge[Merge the reviewed change]
 ```
 
 ## Choose the right validation
@@ -97,10 +105,57 @@ Before submitting, inspect `git diff` for accidental formatting churn, generated
 
 A useful pull-request description explains the concrete trigger, the changed behavior, and the checks performed. Include screenshots when they help a reviewer assess a visual change, but also explain the behavior in text. If you changed a response shape or a setup command, update the corresponding guide in the same change.
 
-When working from a fork, check which repository owns the base branch before submitting a pull request. Keep your feature work on a branch and do not force-push a shared `main`. A successful workflow on a fork does not automatically prove that the original repository has received the change.
+When working from a fork, check which repository owns the base branch before submitting a pull request. Keep your feature work on a branch and do not force-push a shared `main`. A passing run on your fork does not mean the original repository has received the change.
 
-## Understand the release result
+## Go live
 
-After a change reaches `main`, wait for CI on that exact revision. The release workflow creates the next patch tag or reuses an existing release tag on that commit. Its GitHub release contains generated notes; it does not upload a package to a registry.
+Merging changes nothing outside the repository: no release, database update or deployment happens by itself. To put `main` on the live site, a maintainer runs these steps in order, and stops at the first one that fails.
 
-If release automation fails after CI succeeds, inspect the release job rather than changing application code to manufacture another release. A hosting deployment or database migration may have its own status and should be checked separately when it is part of the change.
+1. Check the revision, from a clean checkout of `main`. `git status --porcelain` must print nothing.
+
+   ```bash
+   git switch main
+   git pull --ff-only
+   git status --porcelain
+   bellows verify --repository youbuildit/youbuildit.dev --base origin/main --mode head --profile local
+   ```
+
+2. Update the database when anything under `prisma/` changed since the last go-live. With no pending migration the command changes nothing, so run it when unsure. First install the locked dependencies, so that no install script runs while the live address is set:
+
+   ```bash
+   flox activate -- bun install --frozen-lockfile
+   ```
+
+   If that succeeds, in bash or zsh paste this line on its own, then enter the live database address from your secret store at the silent prompt, which keeps it out of files and shell history.
+
+   ```bash
+   read -rs PRISMA_DATABASE_URL
+   ```
+
+   Then apply the migrations:
+
+   ```bash
+   export PRISMA_DATABASE_URL
+   flox activate -- bun run db:deploy
+   unset PRISMA_DATABASE_URL
+   ```
+
+   Before going on, check that the database host Prisma printed is the live one.
+
+3. Deploy the site with a Vercel CLI that is signed in and linked to the existing project (`vercel link`).
+
+   ```bash
+   vercel deploy --prod
+   ```
+
+Then check the live site. Changed challenge content also appears at this step.
+
+## Publish a release
+
+A release is a numbered source snapshot, separate from going live. It needs the GitHub CLI signed in with permission to release, and the maintainer's yes each time.
+
+```bash
+scripts/release.sh
+```
+
+The script requires a clean checkout at `origin/main`, runs Bellows on it, then creates the next patch tag and a GitHub release with generated notes. It publishes nothing if a check fails, and does nothing when that commit already has a release. No package is published.

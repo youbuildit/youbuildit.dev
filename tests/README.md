@@ -122,13 +122,14 @@ describe('useMyHook', () => {
 5. **Test edge cases** - Cover error states, empty inputs, boundary conditions
 6. **Keep tests focused** - One assertion per test when possible
 
-## CI/CD Integration
+## When Tests Run
 
-Tests automatically run on:
+Nothing runs on GitHub. Unit tests are part of `bun run check`:
 
-- Pre-commit (via husky)
-- Pull requests
-- Production deployments
+- On every commit (the pre-commit hook)
+- In the merge check a maintainer runs with Bellows before merging, `bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local`
+
+The browser journeys in `tests/browser/` run on every push and in the same merge check.
 
 ## Next Steps: E2E Testing
 

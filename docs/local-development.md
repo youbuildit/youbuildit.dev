@@ -108,7 +108,7 @@ Stop the development server before starting the production preview on the same p
 
 Documentation content is read from `docs/` during page generation. Code fences receive syntax highlighting in the generated page, and Mermaid fences render as diagrams with an expandable source fallback. Rebuild the production preview after changing Markdown; a running production server does not behave like the development server's live reload.
 
-For browser checks, run `bunx playwright install chromium` once inside Flox, then `bun run verify:browser`. That command creates a separate temporary PostgreSQL cluster, applies migrations, verifies schema consistency, seeds the test data, builds, and runs Playwright. It stops the temporary database afterward. See [Contributing](contributing.md) for the full workflow.
+For browser checks, run `bunx playwright install chromium` once inside Flox, then `bun run verify:browser`. That command creates a separate temporary PostgreSQL cluster, applies migrations, verifies schema consistency, seeds the test data, builds, and runs Playwright. It stops the temporary database afterward. Each run picks free ports, or uses `BROWSER_DB_PORT` and `BROWSER_PORT` when you set them. `bun run test:browser` alone serves on `BROWSER_PORT`, or 4318 when unset. See [Contributing](contributing.md) for the full workflow.
 
 ## Stop local services
 

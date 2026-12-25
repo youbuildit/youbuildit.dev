@@ -94,7 +94,7 @@ Do not stop an unrelated process just to free a port. Check whether you already 
 bun run dev --hostname 127.0.0.1 --port 4319
 ```
 
-The browser verification command uses its own configured web-server port and a temporary database port. Changing your interactive preview port does not change those test settings.
+The browser verification command picks free ports for its web server and temporary database on each run. Set `BROWSER_PORT` and `BROWSER_DB_PORT` to choose them; if a chosen port is busy, pick another or leave the variable unset. Changing your interactive preview port does not change those test settings.
 
 ## Write a useful bug report
 
