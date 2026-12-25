@@ -9,6 +9,11 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
 }
 
+// Following a link scrolls; this brings keyboard focus along.
+export function focusTarget(id: string) {
+  document.getElementById(id)?.focus({ preventScroll: true });
+}
+
 export interface HeadingData {
   level: number;
   text: string;

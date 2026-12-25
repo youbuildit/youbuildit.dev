@@ -57,10 +57,7 @@ export default function MDXContent({
     },
   };
   return (
-    <ReactMarkdown
-      components={components}
-      rehypePlugins={[rehypeBrief(sections)]}
-    >
+    <ReactMarkdown components={components} rehypePlugins={[rehypeBrief]}>
       {content}
     </ReactMarkdown>
   );

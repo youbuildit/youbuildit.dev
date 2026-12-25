@@ -161,6 +161,8 @@ test('the page says how to start and ends plainly', async ({ browser }) => {
     page.getByRole('link', { name: 'Share feedback' }).last()
   ).toBeVisible();
   await expect(page.getByText('Ready to start building?')).toHaveCount(0);
+  // A button that needs a script to work is not offered without one.
+  await expect(page.getByRole('button', { name: /Mark done/ })).toHaveCount(0);
   await expect(
     page.getByRole('heading', { name: 'Related Challenges' })
   ).toBeVisible();
@@ -298,6 +300,14 @@ test('a section ends with its mark and the way on', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Supported Features' })
   ).toBeFocused();
+  // A window this tall reaches the page's end, where the last entries never
+  // reach the top, so the list must take the choice from the link.
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await page.goto(language);
+  await page.getByRole('link', { name: 'Next: Reference solution' }).click();
+  await expect(
+    sections(page).getByRole('link', { name: 'Reference solution' })
+  ).toHaveAttribute('aria-current', 'location');
 });
 
 test('related challenges and one-line files read plainly', async ({ page }) => {

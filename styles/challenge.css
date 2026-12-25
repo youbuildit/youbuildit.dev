@@ -275,7 +275,6 @@
   }
 }
 @media (scripting: none) {
-  .brief-done,
   .brief-nav > button,
   .brief-code figcaption button {
     display: none;

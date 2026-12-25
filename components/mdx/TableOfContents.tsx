@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { isDone, isStepDone, useDoneSections } from '@/hooks/useDoneSections';
 import type { Section } from '@/lib/brief';
+import { focusTarget } from '@/lib/toc-utils';
 
 export default function TableOfContents({
   slug,
@@ -49,22 +50,29 @@ export default function TableOfContents({
       }
       setCurrent(reached);
     };
-    update();
+    // Any link to a part of the page chooses it, not only this list's own.
+    const follow = () => {
+      chosen.current = window.location.hash.slice(1);
+      update();
+    };
+    follow();
+    window.addEventListener('hashchange', follow);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
+      window.removeEventListener('hashchange', follow);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
   }, [ids]);
 
-  // The browser still follows the link; this brings focus and the mark along.
+  // Also covers a link to the address already shown, which changes nothing.
   const choose = (id: string) => {
     setOpen(false);
     // Nothing scrolls, so nothing else would mark it, at the end of the page.
     chosen.current = id;
     setCurrent(id);
-    document.getElementById(id)?.focus({ preventScroll: true });
+    focusTarget(id);
   };
   const mark = (section: Section) => {
     if (isDone(done, section)) return <small>Done</small>;

@@ -161,6 +161,7 @@
   }
 }
 @media (scripting: none) {
+  .brief-done,
   .brief-end span,
   .brief-step input,
   .brief-fold > button {

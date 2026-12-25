@@ -1,5 +1,8 @@
 import type { Element, ElementContent, Root } from 'hast';
-import { extractHeadings, slugify } from '@/lib/toc-utils';
+import remarkParse from 'remark-parse';
+import remarkRehype from 'remark-rehype';
+import { unified } from 'unified';
+import { slugify } from '@/lib/toc-utils';
 
 export interface Step {
   id: string;
@@ -12,84 +15,91 @@ export interface Section {
   steps: Step[];
 }
 
-// The second-level sections of a brief, and the numbered steps of those whose
-// heading ends in "Steps".
-export function readSections(content: string): Section[] {
-  // Fenced samples can hold lines that look like headings or steps.
-  const parts = content
-    .replace(/^ *```[\s\S]*?^ *```/gm, '')
-    .split(/^(?=## )/m);
-  const sections: Section[] = [];
-  for (const part of parts) {
-    const [heading] = extractHeadings(part);
-    if (heading?.level !== 2) continue;
-    const { id, text } = heading;
-    const items = text.endsWith('Steps')
-      ? part.matchAll(/^\d+[.)] +(?:\*\*(.+?)\*\*|(.+))/gm)
-      : [];
-    const steps = Array.from(items, ([, bold, plain]) => {
-      const title = bold ?? plain;
-      // Titles, not positions, so a mark stays on its step when others move.
-      return { id: `step:${id}/${slugify(title)}`, title };
-    });
-    sections.push({ id, text, steps });
+const textOf = (node: ElementContent): string =>
+  'value' in node ? node.value : node.children.map(textOf).join('');
+
+const tagOf = (node: Root['children'][number]) =>
+  node.type === 'element' ? node.tagName : '';
+
+// The step's title as one <strong>: its opening bold words, or else the whole
+// of its opening line.
+function titleOf(item: Element) {
+  const holder = (item.children.find(c => tagOf(c) === 'p') ?? item) as Element;
+  const parts = holder.children as ElementContent[];
+  const start = parts.findIndex(c => textOf(c).trim());
+  const block = parts.findIndex(c => ['ul', 'ol', 'pre'].includes(tagOf(c)));
+  const end = block < 0 ? parts.length : block;
+  if (start < 0 || start >= end) return;
+  const first = parts[start] as Element;
+  if (first.tagName === 'strong') {
+    // A colon left alone beside the checkbox's label reads as a slip.
+    if (textOf(holder).trim() === `${textOf(first)}:`)
+      holder.children = [first];
+    return first;
   }
+  const title: Element = {
+    type: 'element',
+    tagName: 'strong',
+    properties: {},
+    children: parts.slice(start, end),
+  };
+  parts.splice(start, end - start, title);
+  return title;
+}
+
+// Reads a brief's second-level sections and the numbered steps of those whose
+// heading ends in "Steps", flags each step's title and closes each section with
+// a <footer>, which Markdown itself never produces. The section list and the
+// rendered brief both come from here, so they cannot disagree.
+function markBrief(tree: Root) {
+  const sections: Section[] = [];
+  const children: Root['children'] = [];
+  const close = () => {
+    if (sections.length)
+      children.push({
+        type: 'element',
+        tagName: 'footer',
+        properties: { dataSection: sections.length - 1 },
+        children: [],
+      });
+  };
+  for (const node of tree.children) {
+    const section = sections.at(-1);
+    if (tagOf(node) === 'h2') {
+      const text = textOf(node as Element).trim();
+      if (!/table of contents/i.test(text)) {
+        close();
+        sections.push({ id: slugify(text), text, steps: [] });
+      }
+    } else if (tagOf(node) === 'ol' && section?.text.endsWith('Steps')) {
+      const list = node as Element;
+      list.properties.className = ['brief-steps'];
+      let number = Number(list.properties.start ?? 1);
+      for (const item of list.children.filter(c => tagOf(c) === 'li')) {
+        const title = titleOf(item as Element);
+        if (title) {
+          const words = textOf(title).trim();
+          title.properties.dataStep = `${sections.length - 1}.${section.steps.length}`;
+          title.properties.dataNumber = number;
+          // Titles, not positions, so a mark stays put when others move.
+          section.steps.push({
+            id: `step:${section.id}/${slugify(words)}`,
+            title: words,
+          });
+        }
+        number++;
+      }
+    }
+    children.push(node);
+  }
+  close();
+  tree.children = children;
   return sections;
 }
 
-const textOf = (node: ElementContent): string =>
-  node.type === 'text'
-    ? node.value
-    : node.type === 'element'
-      ? node.children.map(textOf).join('')
-      : '';
+const parser = unified().use(remarkParse).use(remarkRehype);
 
-const isElement = (node: unknown, tag: string): node is Element =>
-  (node as Element).type === 'element' && (node as Element).tagName === tag;
+export const readSections = (content: string): Section[] =>
+  markBrief(parser.runSync(parser.parse(content)) as Root);
 
-// Flags each step's title and closes each section with a <footer>, which
-// Markdown itself never produces.
-export function rehypeBrief(sections: Section[]) {
-  return () => (tree: Root) => {
-    const children: Root['children'] = [];
-    let at = -1;
-    let step = 0;
-    const close = () => {
-      if (at >= 0)
-        children.push({
-          type: 'element',
-          tagName: 'footer',
-          properties: { dataSection: at },
-          children: [],
-        });
-    };
-    for (const node of tree.children) {
-      if (isElement(node, 'h2')) {
-        const found = sections.findIndex(s => s.id === slugify(textOf(node)));
-        if (found >= 0) {
-          close();
-          at = found;
-          step = 0;
-        }
-      }
-      if (isElement(node, 'ol') && sections[at]?.steps.length) {
-        node.properties.className = ['brief-steps'];
-        let number = Number(node.properties.start ?? 1);
-        for (const item of node.children.filter(c => isElement(c, 'li'))) {
-          const holder = item.children.find(c => isElement(c, 'p')) ?? item;
-          const title = holder.children.find(c => textOf(c).trim());
-          if (title && isElement(title, 'strong')) {
-            title.properties.dataStep = `${at}.${step++}`;
-            title.properties.dataNumber = number++;
-            // A colon left alone beside the checkbox's label reads as a slip.
-            if (textOf(holder).trim() === `${textOf(title)}:`)
-              holder.children = [title];
-          }
-        }
-      }
-      children.push(node);
-    }
-    close();
-    tree.children = children;
-  };
-}
+export const rehypeBrief = () => (tree: Root) => void markBrief(tree);

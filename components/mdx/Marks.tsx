@@ -4,10 +4,7 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { isDone, isStepDone, useDoneSections } from '@/hooks/useDoneSections';
 import type { Section, Step } from '@/lib/brief';
-
-// The browser follows the link itself; this brings keyboard focus along.
-const focus = (id: string) =>
-  document.getElementById(id)?.focus({ preventScroll: true });
+import { focusTarget } from '@/lib/toc-utils';
 
 export function StepBox({
   slug,
@@ -66,7 +63,7 @@ export function SectionEnd({
         </button>
       )}
       {next && (
-        <a href={`#${next.id}`} onClick={() => focus(next.id)}>
+        <a href={`#${next.id}`} onClick={() => focusTarget(next.id)}>
           Next: {next.text}
         </a>
       )}
@@ -118,14 +115,14 @@ export function StartNote({
             <span style={{ width: `${(count / sections.length) * 100}%` }} />
           </span>
           {target ? (
-            <a href={`#${target}`} onClick={() => focus(target)}>
+            <a href={`#${target}`} onClick={() => focusTarget(target)}>
               Continue
             </a>
           ) : (
             hasSolution && (
               <a
                 href="#reference-solution"
-                onClick={() => focus('reference-solution')}
+                onClick={() => focusTarget('reference-solution')}
               >
                 Reference solution
               </a>
