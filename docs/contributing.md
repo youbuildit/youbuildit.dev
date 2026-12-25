@@ -120,17 +120,23 @@ Merging changes nothing outside the repository: no release, database update or d
    bellows verify --repository youbuildit/youbuildit.dev --base origin/main --mode head --profile local
    ```
 
-2. Update the database when anything under `prisma/` changed since the last go-live. With no pending migration the command changes nothing, so run it when unsure. In bash or zsh, paste this line on its own, then enter the live database address from your secret store at the silent prompt, which keeps it out of files and shell history.
+2. Update the database when anything under `prisma/` changed since the last go-live. With no pending migration the command changes nothing, so run it when unsure. First install the locked dependencies, so that no install script runs while the live address is set:
+
+   ```bash
+   flox activate -- bun install --frozen-lockfile
+   ```
+
+   If that succeeds, in bash or zsh paste this line on its own, then enter the live database address from your secret store at the silent prompt, which keeps it out of files and shell history.
 
    ```bash
    read -rs PRISMA_DATABASE_URL
    ```
 
-   Then install the locked dependencies and apply the migrations:
+   Then apply the migrations:
 
    ```bash
    export PRISMA_DATABASE_URL
-   flox activate -- bun install --frozen-lockfile && flox activate -- bun run db:deploy
+   flox activate -- bun run db:deploy
    unset PRISMA_DATABASE_URL
    ```
 
