@@ -4,7 +4,7 @@
     "MD013": false,
     "MD060": false,
     "MD033": {
-      "allowed_elements": ["img", "p", "a"],
+      "allowed_elements": ["img", "p", "a", "picture", "source"],
     },
     "MD025": {
       "front_matter_title": "",

@@ -88,9 +88,8 @@ to it with their own title; `lib/og-text.ts` turns the query into the words
 drawn and cuts titles past 84 characters at a word. The route's static fonts and
 their license are in `app/api/og/fonts/`.
 
-The home page and the README use `public/og.png`, a saved copy of
-`/api/og?type=home`. Save it again from a production build when the design
-changes.
+The home page uses `public/og.png`, a saved copy of `/api/og?type=home`. Save
+it again from a production build when the design changes.
 
 ## Challenge data model
 
