@@ -2,12 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { useDoneSections } from '@/hooks/useDoneSections';
-
-export interface Section {
-  id: string;
-  text: string;
-}
+import { isDone, isStepDone, useDoneSections } from '@/hooks/useDoneSections';
+import type { Section } from '@/lib/brief';
+import { focusTarget } from '@/lib/toc-utils';
 
 export default function TableOfContents({
   slug,
@@ -16,16 +13,16 @@ export default function TableOfContents({
 }: {
   slug: string;
   sections: Section[];
-  extras: Section[];
+  extras: Omit<Section, 'steps'>[];
 }) {
   const all = [...sections, ...extras];
   const ids = all.map(section => section.id).join(' ');
-  const [current, setCurrent] = useState(all[0]?.id);
+  const [current, setCurrent] = useState('');
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const chosen = useRef('');
   const { done } = useDoneSections(slug);
-  const marked = sections.filter(section => done.includes(section.id)).length;
+  const marked = sections.filter(section => isDone(done, section)).length;
 
   useEffect(() => {
     const update = () => {
@@ -34,7 +31,8 @@ export default function TableOfContents({
           getComputedStyle(document.documentElement).scrollPaddingTop
         ) || 0;
       const order = ids.split(' ');
-      let reached = order[0];
+      // Above the first section the reader is in the introduction.
+      let reached = '';
       for (const id of order) {
         const element = document.getElementById(id);
         if (element && element.getBoundingClientRect().top <= padding + 40)
@@ -52,24 +50,43 @@ export default function TableOfContents({
       }
       setCurrent(reached);
     };
-    update();
+    // Next, Continue and the note's solution link choose a section too.
+    const follow = () => {
+      chosen.current = window.location.hash.slice(1);
+      update();
+    };
+    follow();
+    window.addEventListener('hashchange', follow);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
+      window.removeEventListener('hashchange', follow);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
   }, [ids]);
 
-  // The browser still follows the link; this brings focus and the mark along.
+  // Also covers a link to the address already shown, which changes nothing.
   const choose = (id: string) => {
     setOpen(false);
     // Nothing scrolls, so nothing else would mark it, at the end of the page.
     chosen.current = id;
     setCurrent(id);
-    document.getElementById(id)?.focus({ preventScroll: true });
+    focusTarget(id);
   };
-  const link = (section: Section) => (
+  const mark = (section: Section) => {
+    if (isDone(done, section)) return <small>Done</small>;
+    const ticked = section.steps.filter(s => isStepDone(done, section, s));
+    return ticked.length ? (
+      <small>
+        {ticked.length} of {section.steps.length}
+      </small>
+    ) : null;
+  };
+  const link = (
+    section: Pick<Section, 'id' | 'text'>,
+    progress?: React.ReactNode
+  ) => (
     <li key={section.id}>
       <a
         href={`#${section.id}`}
@@ -77,7 +94,7 @@ export default function TableOfContents({
         onClick={() => choose(section.id)}
       >
         <span>{section.text}</span>
-        {done.includes(section.id) && <small>Done</small>}
+        {progress}
       </a>
     </li>
   );
@@ -100,8 +117,17 @@ export default function TableOfContents({
         aria-controls="brief-sections"
         onClick={() => setOpen(!open)}
       >
-        <span>On this page</span>
-        <strong>{all.find(section => section.id === current)?.text}</strong>
+        {marked > 0 ? (
+          <span>
+            <span className="sr-only">On this page, </span>
+            {marked} of {sections.length} done
+          </span>
+        ) : (
+          <span>On this page</span>
+        )}
+        <strong>
+          {all.find(section => section.id === current)?.text ?? 'Introduction'}
+        </strong>
         <ChevronDown size={16} aria-hidden="true" />
       </button>
       <div id="brief-sections" data-open={open}>
@@ -109,8 +135,8 @@ export default function TableOfContents({
           On this page
           {marked > 0 && `, ${marked} of ${sections.length} done`}
         </p>
-        <ul>{sections.map(link)}</ul>
-        <ul>{extras.map(link)}</ul>
+        <ul>{sections.map(s => link(s, mark(s)))}</ul>
+        <ul>{extras.map(s => link(s))}</ul>
       </div>
     </nav>
   );

@@ -45,6 +45,11 @@ const languages: Record<string, string> = {
   md: 'markdown',
 };
 
+function lineCount(content: string) {
+  const count = content.split('\n').length;
+  return `${count} ${count === 1 ? 'line' : 'lines'}`;
+}
+
 export default function SolutionFiles({ files }: { files: SolutionFile[] }) {
   const ordered = [...files].sort(
     (a, b) =>
@@ -94,7 +99,7 @@ export default function SolutionFiles({ files }: { files: SolutionFile[] }) {
                   )}
                   <small>{file.type.toLowerCase()}</small>
                 </span>
-                <small>{file.content.split('\n').length} lines</small>
+                <small>{lineCount(file.content)}</small>
               </button>
             );
           })}

@@ -1,0 +1,170 @@
+/* Where a returning reader starts, what they tick off and folded samples. */
+.brief-start {
+  display: grid;
+  margin: 20px 0 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.brief-start > div {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.brief-start > div[data-unseen='true'] {
+  visibility: hidden;
+}
+.brief-start > .brief-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 8px 24px;
+}
+.brief-progress > span {
+  max-width: 480px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--brand-light);
+  overflow: hidden;
+}
+.brief-progress > span span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+.brief-progress a {
+  grid-area: 1 / 2 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-height: 44px;
+  padding: 0 28px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: white;
+  font-weight: 600;
+}
+.brief-start p {
+  max-width: 460px;
+}
+.brief-start > div:first-child a,
+.brief-feedback a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.brief-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: 550px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--quiet);
+}
+.brief-end a {
+  margin-left: auto;
+  color: var(--brand);
+  font-weight: 600;
+}
+.brief-steps {
+  margin-bottom: 24px;
+}
+.brief-steps > li {
+  padding-left: 32px;
+}
+.brief-steps > li + li {
+  margin-top: 16px;
+}
+.brief-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: -32px;
+}
+.brief-step input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand);
+}
+.brief-step:has(:checked) strong {
+  color: var(--quiet);
+}
+.brief-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.brief-done[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand-dark);
+}
+
+.brief-fold {
+  position: relative;
+}
+.brief-fold > button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid #3a3a3a;
+  background: #262626;
+  color: #eee;
+}
+.brief-fold[data-open='true'] > button svg {
+  rotate: 180deg;
+}
+/* Print keeps every line. */
+@media screen and (scripting: enabled) {
+  /* 18 lines of the sample's own 1.5 line height, under its 1em padding. */
+  .brief-fold[data-open='false'] > pre {
+    max-height: 28em;
+    overflow-y: hidden !important;
+  }
+  .brief-fold[data-open='false']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 45px;
+    height: 72px;
+    background: linear-gradient(transparent, #1e1e1e);
+    pointer-events: none;
+  }
+}
+@media (max-width: 700px) {
+  .brief-start > .brief-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brief-progress a {
+    grid-area: auto;
+    width: 100%;
+  }
+}
+@media (scripting: none) {
+  .brief-done,
+  .brief-end span,
+  .brief-step input,
+  .brief-fold > button {
+    display: none;
+  }
+}

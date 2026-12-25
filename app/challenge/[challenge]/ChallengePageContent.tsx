@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Clock, Code } from 'lucide-react';
 
 // Components
+import { StartNote } from '@/components/mdx/Marks';
 import MDXContent from '@/components/mdx/MDXContent';
 import TableOfContents from '@/components/mdx/TableOfContents';
 import Footer from '@/components/sections/Footer';
@@ -11,8 +12,9 @@ import DifficultyTag from '@/components/ui/DifficultyTag';
 
 // Hooks and utilities
 import { type Challenge } from '@/lib/mdx';
-import { extractHeadings } from '@/lib/toc-utils';
+import { readSections } from '@/lib/brief';
 import '@/styles/challenge.css';
+import '@/styles/marks.css';
 
 const languageNames: Record<string, string> = {
   javascript: 'JavaScript',
@@ -31,10 +33,8 @@ export default function ChallengePageContent({
   relatedChallenges,
 }: ChallengePageContentProps) {
   const { slug, title, category, difficulty, solutionLanguage } = challenge;
-  // Fenced samples can hold lines that look like headings.
-  const sections = extractHeadings(
-    challenge.content.replace(/^```[\s\S]*?^```/gm, '')
-  ).filter(heading => heading.level === 2);
+  const sections = readSections(challenge.content);
+  const hasSolution = !!challenge.hasSolution;
   const language =
     solutionLanguage &&
     (languageNames[solutionLanguage] ??
@@ -73,14 +73,11 @@ export default function ChallengePageContent({
           <p className="brief-skills">
             You&rsquo;ll practice {challenge.skills.join(', ')}
           </p>
-          <div className="brief-start">
-            <p>
-              <strong>Build it in your own editor, in any language.</strong> No
-              account, nothing to submit. Compare with the reference solution
-              when yours works.
-            </p>
-            <Link href="/docs/getting-started">How to start</Link>
-          </div>
+          <StartNote
+            slug={slug}
+            sections={sections}
+            hasSolution={hasSolution}
+          />
         </header>
 
         <TableOfContents
@@ -96,7 +93,12 @@ export default function ChallengePageContent({
 
         <div className="brief-body">
           <div className="brief-text">
-            <MDXContent content={challenge.content} slug={slug} />
+            <MDXContent
+              content={challenge.content}
+              slug={slug}
+              sections={sections}
+              hasSolution={hasSolution}
+            />
           </div>
           {challenge.hasSolution && (
             <div id="reference-solution" tabIndex={-1}>

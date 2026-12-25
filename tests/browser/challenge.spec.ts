@@ -161,6 +161,8 @@ test('the page says how to start and ends plainly', async ({ browser }) => {
     page.getByRole('link', { name: 'Share feedback' }).last()
   ).toBeVisible();
   await expect(page.getByText('Ready to start building?')).toHaveCount(0);
+  // A button that needs a script to work is not offered without one.
+  await expect(page.getByRole('button', { name: /Mark done/ })).toHaveCount(0);
   await expect(
     page.getByRole('heading', { name: 'Related Challenges' })
   ).toBeVisible();
@@ -169,4 +171,153 @@ test('the page says how to start and ends plainly', async ({ browser }) => {
     sections(page).getByRole('link', { name: 'Extra Credit' })
   ).toBeVisible();
   await context.close();
+});
+
+// The approved next round: long samples, a return visit, steps and endings.
+const language = '/challenge/build-your-own-programming-language';
+const marksKey = 'youbuildit:done:build-your-own-programming-language';
+
+test('a long sample opens short and copies whole', async ({
+  page,
+  context,
+  browser,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(language);
+  const sample = page.locator('.brief-code', { hasText: 'class TokenType' });
+  const code = sample.locator('pre');
+  const height = async () => (await code.boundingBox())!.height;
+  // 18 lines of 13px type at 1.5, inside 1em of padding.
+  expect(await height()).toBe(364);
+  await sample.getByRole('button', { name: 'Copy' }).click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied.split('\n')).toHaveLength(287);
+  await sample.getByRole('button', { name: 'Show all 287 lines' }).click();
+  expect(await height()).toBeGreaterThan(5000);
+  const fewer = sample.getByRole('button', { name: 'Show fewer lines' });
+  await fewer.scrollIntoViewIfNeeded();
+  await fewer.click();
+  await expect(
+    sample.getByRole('button', { name: /Show all/ })
+  ).toBeInViewport();
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const bare = await plain.newPage();
+  await bare.goto(`http://127.0.0.1:4318${language}`);
+  const whole = bare.locator('.brief-code', { hasText: 'class TokenType' });
+  expect((await whole.locator('pre').boundingBox())!.height).toBeGreaterThan(
+    5000
+  );
+  await expect(whole.getByRole('button')).toHaveCount(0);
+  await plain.close();
+});
+
+test('a returning reader continues where they stopped', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(language);
+  const main = page.getByRole('main');
+  const bar = sections(page).getByRole('button', { name: 'On this page' });
+  await expect(main).toContainText('Build it in your own editor');
+  await expect(bar).toContainText('Introduction');
+  const note = page.locator('.brief-start');
+  const height = (await note.boundingBox())!.height;
+  // Marks as the live site already writes them: section ids only.
+  await page.evaluate(
+    key =>
+      localStorage.setItem(
+        key,
+        '["the-challenge","language-features","example-language-syntax"]'
+      ),
+    marksKey
+  );
+  await page.reload();
+  await expect(note).toContainText(
+    '3 of 8 sections done. Next: Implementation Architecture'
+  );
+  expect((await note.boundingBox())!.height).toBe(height);
+  await expect(bar).toContainText('3 of 8 done');
+  await note.getByRole('link', { name: 'Continue' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Implementation Architecture' })
+  ).toBeFocused();
+  await page.evaluate(
+    key =>
+      localStorage.setItem(
+        key,
+        JSON.stringify(
+          [...document.querySelectorAll('.brief-text h2')].map(h => h.id)
+        )
+      ),
+    marksKey
+  );
+  await page.reload();
+  await expect(note).toContainText('All 8 sections done.');
+  await note.getByRole('link', { name: 'Reference solution' }).click();
+  await expect(page.locator('#reference-solution')).toBeFocused();
+});
+
+test('steps are ticked one by one and finish their section', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(language);
+  const boxes = page.locator('.brief-text').getByRole('checkbox');
+  await expect(boxes).toHaveCount(5);
+  await page.getByRole('checkbox', { name: '1. Lexical Analysis' }).check();
+  await page.getByRole('checkbox', { name: '2. Syntax Analysis' }).check();
+  await page.reload();
+  const entry = sections(page).getByRole('link', {
+    name: 'Implementation Steps',
+  });
+  await expect(entry).toContainText('2 of 5');
+  await page.getByRole('link', { name: 'Continue' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'The Challenge', exact: true })
+  ).toBeFocused();
+  // A section marked done before steps had boxes ticks them all.
+  await page.evaluate(
+    key => localStorage.setItem(key, '["implementation-steps"]'),
+    marksKey
+  );
+  await page.reload();
+  await expect(entry).toContainText('Done');
+  for (const box of await boxes.all()) await expect(box).toBeChecked();
+  await boxes.nth(2).uncheck();
+  await expect(entry).toContainText('4 of 5');
+  await expect(
+    page.locator('.brief-end', { hasText: 'steps done' })
+  ).toHaveText('4 of 5 steps doneNext: Runtime Environment');
+});
+
+test('a section ends with its mark and the way on', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(route);
+  const end = page.locator('.brief-end').first();
+  await expect(
+    end.getByRole('button', { name: 'Mark done: The Challenge' })
+  ).toBeVisible();
+  await end.getByRole('link', { name: 'Next: Supported Features' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Supported Features' })
+  ).toBeFocused();
+  // A window this tall reaches the page's end, where the last entries never
+  // reach the top, so the list must take the choice from the link.
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await page.goto(language);
+  await page.getByRole('link', { name: 'Next: Reference solution' }).click();
+  await expect(
+    sections(page).getByRole('link', { name: 'Reference solution' })
+  ).toHaveAttribute('aria-current', 'location');
+});
+
+test('related challenges and one-line files read plainly', async ({ page }) => {
+  await page.goto('/challenge/browser-test-word-counter');
+  // The library card drops the words every title repeats.
+  await expect(
+    page.getByRole('main').getByRole('heading', { level: 3 }).last()
+  ).not.toContainText('Build Your Own');
+  await page.getByRole('button', { name: 'Browse files' }).click();
+  await expect(page.getByRole('button', { name: /version\.py/ })).toContainText(
+    /1 line(?!s)/
+  );
 });

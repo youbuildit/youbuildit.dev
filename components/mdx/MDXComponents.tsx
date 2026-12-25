@@ -51,7 +51,10 @@ function CodeComponent(props: React.ComponentProps<'code'>) {
 }
 
 // Fenced blocks arrive as a <pre> around one <code>; inline code never does.
-function PreComponent({ children }: React.ComponentProps<'pre'>) {
+export function PreComponent({
+  children,
+  fold,
+}: React.ComponentProps<'pre'> & { fold?: boolean }) {
   const { className, children: code } = isValidElement<
     React.ComponentProps<'code'>
   >(children)
@@ -59,6 +62,7 @@ function PreComponent({ children }: React.ComponentProps<'pre'>) {
     : { className: '', children };
   return (
     <CodeBlock
+      fold={fold}
       code={getTextContent(code).replace(/\n$/, '')}
       language={/language-([\w+-]+)/.exec(className ?? '')?.[1] ?? 'text'}
     />
