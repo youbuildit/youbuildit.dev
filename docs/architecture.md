@@ -166,6 +166,6 @@ The dialog locks the document's scrolling while open and restores focus when clo
 
 ## Validation and delivery boundaries
 
-A local commit runs the shared repository checks. A push additionally verifies a production build and browser journeys against an isolated database. Before a merge, [Bellows](https://github.com/cinderwood-labs/bellows) repeats those checks in the committed Flox environment on the maintainer's computer. There are no hosted workflows.
+A local commit runs the shared repository checks. A push additionally verifies a production build and browser journeys against an isolated database. Before a merge, a maintainer repeats those checks with Bellows in the committed Flox environment on their own computer. There are no hosted workflows.
 
 Nothing follows a merge automatically. A release, a database migration and a hosting deployment are separate commands, each with its own evidence of success; [Contributing](contributing.md) lists them in order.

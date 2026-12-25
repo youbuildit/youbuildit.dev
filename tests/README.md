@@ -127,7 +127,7 @@ describe('useMyHook', () => {
 Nothing runs on GitHub. Unit tests are part of `bun run check`:
 
 - On every commit (the pre-commit hook)
-- In the Bellows merge check, `bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local`
+- In the merge check a maintainer runs with Bellows before merging, `bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local`
 
 The browser journeys in `tests/browser/` run on every push and in the same merge check.
 

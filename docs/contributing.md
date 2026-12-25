@@ -17,18 +17,20 @@ bun run build
 
 The pre-commit hook runs `check`. Pre-push runs `verify:browser`: it creates a disposable PostgreSQL database, applies migrations, builds production, and runs browser checks. Installation enables the hooks through Husky. Formatting failures can be repaired with `bun run format`; review the resulting diff before committing.
 
-`check` covers formatting, ESLint, TypeScript, Markdown/link validation, Mermaid parsing and browser rendering, the line budget, and unit tests. Browser tests use an isolated PostgreSQL service seeded with the public challenge titles and summaries, under placeholder briefs, plus clearly labeled fixtures for the solution, ZIP and brief checks. Inside Flox, run `bunx playwright install chromium` once, then `bun run verify:browser`. This provisions a temporary PostgreSQL cluster and stops it afterward. Each run picks free ports for the database and the site, so two runs can share a computer; set `BROWSER_DB_PORT` and `BROWSER_PORT` to choose them. Set `TEST_DATABASE_URL` to reuse a dedicated `youbuildit_test` database. The seed refuses other database names.
+`check` covers formatting, ESLint, TypeScript, Markdown/link validation, Mermaid parsing, the line budget, and unit tests. Browser tests also check that diagrams render; they use an isolated PostgreSQL service seeded with the public challenge titles and summaries, under placeholder briefs, plus clearly labeled fixtures for the solution, ZIP and brief checks. Inside Flox, run `bunx playwright install chromium` once, then `bun run verify:browser`. This provisions a temporary PostgreSQL cluster and stops it afterward. Each run picks free ports for the database and the site, so two runs can share a computer; set `BROWSER_DB_PORT` and `BROWSER_PORT` to choose them. Set `TEST_DATABASE_URL` to reuse a dedicated `youbuildit_test` database. The seed refuses other database names.
 
 ## Run the merge check
 
-[Bellows](https://github.com/cinderwood-labs/bellows) runs the merge check on your computer. Nothing runs on GitHub, so a pull request shows no check result. With Flox and Bellows installed, commit your change and run:
+Before merging, a maintainer runs the merge check with Bellows on their own computer. Nothing runs on GitHub, so a pull request shows no check result. Anyone can run the same checks with `bun run check` and `bun run verify:browser`. A maintainer, with Flox and Bellows installed, runs this on the committed change:
 
 ```bash
 git fetch origin
 bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local
 ```
 
-It tests your commit as merged with `main`: a frozen install, `bun run check`, the Chromium install and `bun run verify:browser`, as `.bellows.yml` lists them. Whoever merges runs it first and merges only when it passes. Dependabot proposes weekly dependency updates, which need the same run.
+It tests your commit as merged with `main`: a frozen install, `bun run check`, the Chromium install and `bun run verify:browser`, as `.bellows.yml` lists them. The maintainer merges only when it passes. Dependabot proposes weekly dependency updates, which need the same run.
+
+Bellows runs the change and its install scripts as you, on your own computer. Read an outside or dependency change, its scripts and lockfile included, before you check it out and run it.
 
 ## Keep code lean
 
@@ -118,14 +120,21 @@ Merging changes nothing outside the repository: no release, database update or d
    bellows verify --repository youbuildit/youbuildit.dev --base origin/main --mode head --profile local
    ```
 
-2. Update the database when anything under `prisma/` changed since the last go-live. With no pending migration the command changes nothing, so run it when unsure. In bash or zsh, take the live database address from your secret store and enter it at the silent prompt, which keeps it out of files and shell history.
+2. Update the database when anything under `prisma/` changed since the last go-live. With no pending migration the command changes nothing, so run it when unsure. In bash or zsh, paste this line on its own, then enter the live database address from your secret store at the silent prompt, which keeps it out of files and shell history.
 
    ```bash
    read -rs PRISMA_DATABASE_URL
+   ```
+
+   Then install the locked dependencies and apply the migrations:
+
+   ```bash
    export PRISMA_DATABASE_URL
-   flox activate -- bun run db:deploy
+   flox activate -- bun install --frozen-lockfile && flox activate -- bun run db:deploy
    unset PRISMA_DATABASE_URL
    ```
+
+   Before going on, check that the database host Prisma printed is the live one.
 
 3. Deploy the site with a Vercel CLI that is signed in and linked to the existing project (`vercel link`).
 

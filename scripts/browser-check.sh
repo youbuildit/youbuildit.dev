@@ -18,7 +18,7 @@ if [ -z "${TEST_DATABASE_URL:-}" ]; then
   browser_cluster="$(mktemp -d "${TMPDIR:-/tmp}/youbuildit-browser.XXXXXX")"
   initdb -D "$browser_cluster/data" --auth=trust --username=postgres > "$browser_cluster/init.log"
   pg_ctl -D "$browser_cluster/data" -o "-h 127.0.0.1 -p $db_port -k $browser_cluster" -l "$browser_cluster/postgres.log" start
-  trap 'pg_ctl -D "$browser_cluster/data" -m fast stop; echo "Database logs: $browser_cluster"' EXIT
+  trap 'pg_ctl -D "$browser_cluster/data" -m fast stop && rm -rf "$browser_cluster/data"; echo "Database logs: $browser_cluster"' EXIT
   createdb -h 127.0.0.1 -p $db_port -U postgres youbuildit_test
   export TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:$db_port/youbuildit_test
 fi

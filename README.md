@@ -30,7 +30,7 @@ See [local development](docs/local-development.md) for configuration, [architect
 
 ## Quality and releases
 
-`bun run check` runs formatting, lint, types, Markdown/Mermaid validation, the LOC budget, and tests. `bun run verify` also builds production. Git hooks run these checks and the browser journeys on your computer. Before merging, run `bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local`; no checks run on GitHub.
+`bun run check` runs formatting, lint, types, Markdown/Mermaid validation, the LOC budget, and tests. `bun run verify` also builds production. Git hooks run these checks and the browser journeys on your computer. No checks run on GitHub: before merging, a maintainer runs them with Bellows (`bellows verify --repository youbuildit/youbuildit.dev --base origin/main --profile local`).
 
 Releases and deployments are run by hand: `scripts/release.sh` publishes the next patch release. See [contributing](docs/contributing.md) for the go-live steps.
 
