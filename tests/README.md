@@ -26,7 +26,7 @@ bun run test:coverage
 - ✅ **brief.ts** - A brief's sections, and numbered steps matched to checkboxes
 - ✅ **formatShortDate.tsx** - Date formatting with suffixes
 - ✅ **getBaseUrl.ts** - Environment-based URL resolution
-- ✅ **toc-utils.ts** - Table of contents utilities (slugify, extract headings)
+- ✅ **toc-utils.ts** - Section ids (slugify)
 - ✅ **subscription.ts** - User subscription access control
 - ✅ **structured-data.ts** - Schema.org JSON-LD generators
 - ✅ **og-text.ts** - Share image title cutting
