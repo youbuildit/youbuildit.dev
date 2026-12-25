@@ -51,12 +51,21 @@ try {
       hasSolution: true,
       solutionLanguage: 'python',
       solutions: {
-        create: {
-          fileName: 'counter.py',
-          filePath: 'counter.py',
-          fileContent: 'def count_words(text):\n    return len(text.split())\n',
-          fileType: 'SOURCE',
-        },
+        create: [
+          {
+            fileName: 'counter.py',
+            filePath: 'counter.py',
+            fileContent:
+              'def count_words(text):\n    return len(text.split())\n',
+            fileType: 'SOURCE',
+          },
+          {
+            fileName: 'version.py',
+            filePath: 'version.py',
+            fileContent: '__version__ = "1.0.0"',
+            fileType: 'SOURCE',
+          },
+        ],
       },
     },
   });
@@ -76,6 +85,15 @@ try {
       skills: ['Parsing', 'Data Structures', 'Recursion', 'Error Handling'],
       estimatedTime: '4-6 hours',
       content: brief,
+    },
+  });
+  // A published brief with long samples and numbered steps.
+  await prisma.challenge.update({
+    where: { slug: 'build-your-own-programming-language' },
+    data: {
+      hasSolution: true,
+      solutionLanguage: 'python',
+      content: readFileSync('tests/fixtures/programming-language.md', 'utf8'),
     },
   });
 } finally {

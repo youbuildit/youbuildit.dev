@@ -21,7 +21,8 @@
   color: var(--quiet);
 }
 .brief-crumbs a,
-.brief-start a,
+.brief-start > div:first-child a,
+.brief-end a,
 .brief-feedback a {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -57,29 +58,6 @@
   font-size: 14px;
   color: var(--quiet);
 }
-.brief-start {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  margin: 20px 0 28px;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.brief-start p {
-  max-width: 460px;
-}
-.brief-start a,
-.brief-feedback a {
-  color: var(--brand);
-  font-weight: 600;
-}
-
 .brief-text {
   font-size: 17px;
   line-height: 1.7;
@@ -94,34 +72,9 @@
 .brief-text :is(p, li) {
   line-height: 1.7;
 }
-.brief-section {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  max-width: 550px;
+.brief-text h2 {
   margin: 40px 0 16px;
 }
-.brief-section h2 {
-  margin: 0;
-}
-.brief-done {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--quiet);
-}
-.brief-done[aria-pressed='true'] {
-  border-color: var(--brand);
-  background: var(--brand-light);
-  color: var(--brand-dark);
-}
-
 .brief-code {
   margin: 0 0 24px;
   border-radius: 12px;
@@ -300,6 +253,8 @@
   }
   .brief-crumbs a,
   .brief-start a,
+  .brief-end a,
+  .brief-step,
   .brief-feedback a,
   .brief-done,
   .brief-code figcaption button {
