@@ -37,7 +37,7 @@ Challenge metadata, Markdown content, solutions, and solution files are stored i
 | `lib/`        | Database client, documentation loader, and shared utilities |
 | `prisma/`     | Schema and versioned database migrations                    |
 | `docs/`       | User and contributor documentation                          |
-| `scripts/`    | Documentation and source budget checks                      |
+| `scripts/`    | Documentation, budget and browser checks, and releases      |
 | `.flox/`      | Locked development environment                              |
 
 ## Delivery flow
@@ -45,12 +45,13 @@ Challenge metadata, Markdown content, solutions, and solution files are stored i
 ```mermaid
 flowchart LR
   Change[Change] --> Hook[Local hooks]
-  Hook --> CI[CI checks and build]
-  CI -->|Successful main push| Tag[Next patch tag]
-  Tag --> Release[GitHub release]
+  Hook --> Bellows[Bellows merge check]
+  Bellows --> Merge[Merge to main]
+  Merge -->|scripts/release.sh| Release[GitHub release]
+  Merge -->|go-live steps| Live[Database, then site]
 ```
 
-The release workflow tags the exact successful CI revision, not an untested newer commit. Production database migrations run separately when migration files change. Vercel remains the application host; a GitHub release is a source release, not proof of deployment.
+The release script tags the exact commit it verified, not an untested newer one. Production database migrations run at go-live, before the site. Vercel remains the application host; a GitHub release is a source release, not proof of deployment.
 
 ## Brand palette
 
@@ -165,8 +166,6 @@ The dialog locks the document's scrolling while open and restores focus when clo
 
 ## Validation and delivery boundaries
 
-A local commit runs the shared repository checks. A push additionally verifies a production build and browser journeys against an isolated database. CI repeats those checks in the committed Flox environment, so a release is based on a revision whose source and browser behavior were both tested.
+A local commit runs the shared repository checks. A push additionally verifies a production build and browser journeys against an isolated database. Before a merge, [Bellows](https://github.com/cinderwood-labs/bellows) repeats those checks in the committed Flox environment on the maintainer's computer. There are no hosted workflows.
 
-Database migrations run in their own workflow when schema or migration paths change on `main`. The automatic release workflow waits for successful CI, verifies that the event belongs to the same repository, and tags that tested commit. It does not publish a package or certify a hosting deployment.
-
-The content-trigger workflow can request a hosting rebuild when its deploy hook is configured. Repository releases, database changes, and hosting deployments are separate operations with separate evidence of success.
+Nothing follows a merge automatically. A release, a database migration and a hosting deployment are separate commands, each with its own evidence of success; [Contributing](contributing.md) lists them in order.

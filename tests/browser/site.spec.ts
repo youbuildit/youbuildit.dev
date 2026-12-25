@@ -234,7 +234,7 @@ test('challenge content remains readable without animation or JavaScript', async
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4318/challenge/browser-test-word-counter');
+  await page.goto('/challenge/browser-test-word-counter');
   const heading = page.getByRole('heading', { level: 1 });
   await expect(heading).toBeVisible();
   expect(
