@@ -10,7 +10,7 @@ const brief = `## Implementation Steps
 1. **Basic Line Reading**:
    - Efficiently find the last N lines without reading entire file
 ### Advanced Features:
-2. File Following (tail -f)
+2. File Following (tail -f <file>)
    - Monitor file for changes using appropriate system calls
 `;
 
@@ -24,7 +24,7 @@ it('counts and boxes the same numbered steps, bold or not, across lists', () => 
       hasSolution={false}
     />
   );
-  const titles = ['Basic Line Reading', 'File Following (tail -f)'];
+  const titles = ['Basic Line Reading', 'File Following (tail -f <file>)'];
   expect(sections[0].steps.map(step => step.title)).toEqual(titles);
   const boxes = screen.getAllByRole('checkbox');
   expect(boxes).toHaveLength(2);

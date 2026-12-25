@@ -21,8 +21,7 @@ const textOf = (node: ElementContent): string =>
 const tagOf = (node: Root['children'][number]) =>
   node.type === 'element' ? node.tagName : '';
 
-// The step's title as one <strong>: its opening bold words, or else the whole
-// of its opening line.
+// The step's title as one <strong>: its bold opening, else its first line.
 function titleOf(item: Element) {
   const holder = (item.children.find(c => tagOf(c) === 'p') ?? item) as Element;
   const parts = holder.children as ElementContent[];
@@ -47,10 +46,9 @@ function titleOf(item: Element) {
   return title;
 }
 
-// Reads a brief's second-level sections and the numbered steps of those whose
-// heading ends in "Steps", flags each step's title and closes each section with
-// a <footer>, which Markdown itself never produces. The section list and the
-// rendered brief both come from here, so they cannot disagree.
+// Reads a brief's second-level sections and their "Steps" lists, flags step
+// titles and ends each section with a <footer>, which Markdown never produces.
+// The section list and the rendered brief share it, so they cannot disagree.
 function markBrief(tree: Root) {
   const sections: Section[] = [];
   const children: Root['children'] = [];
@@ -97,7 +95,10 @@ function markBrief(tree: Root) {
   return sections;
 }
 
-const parser = unified().use(remarkParse).use(remarkRehype);
+// react-markdown keeps raw HTML as text, so this must too.
+const parser = unified()
+  .use(remarkParse)
+  .use(remarkRehype, { allowDangerousHtml: true });
 
 export const readSections = (content: string): Section[] =>
   markBrief(parser.runSync(parser.parse(content)) as Root);

@@ -50,7 +50,7 @@ export default function TableOfContents({
       }
       setCurrent(reached);
     };
-    // Any link to a part of the page chooses it, not only this list's own.
+    // Next, Continue and the note's solution link choose a section too.
     const follow = () => {
       chosen.current = window.location.hash.slice(1);
       update();

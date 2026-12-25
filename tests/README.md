@@ -23,6 +23,7 @@ bun run test:coverage
 ### Utility Functions (`lib/`)
 
 - ✅ **utils.ts** - Class name merging and Tailwind utilities
+- ✅ **brief.ts** - A brief's sections, and numbered steps matched to checkboxes
 - ✅ **formatShortDate.tsx** - Date formatting with suffixes
 - ✅ **getBaseUrl.ts** - Environment-based URL resolution
 - ✅ **toc-utils.ts** - Table of contents utilities (slugify, extract headings)
@@ -42,6 +43,7 @@ bun run test:coverage
 
 ```text
 lib/__tests__/
+├── brief.test.tsx
 ├── formatShortDate.test.ts
 ├── getBaseUrl.test.ts
 ├── og-text.test.ts
