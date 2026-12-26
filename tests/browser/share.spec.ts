@@ -77,3 +77,21 @@ test('a short title of long words leaves the address in place', async ({
   });
   expect(bare).toBe(true);
 });
+
+// Intent: every icon address a page or the manifest names answers 200; the live
+// pages had linked two icons that answered 404.
+test('every icon a page names is there', async ({ request }) => {
+  for (const route of [
+    '/',
+    '/challenges',
+    '/docs',
+    '/challenge/browser-test-word-counter',
+    '/icons/manifest.webmanifest',
+  ]) {
+    const text = await (await request.get(route)).text();
+    const icons = new Set(text.match(/\/icons\/[\w.-]+/g));
+    expect(icons.size, route).toBeGreaterThan(0);
+    for (const icon of icons)
+      expect.soft((await request.get(icon)).status(), icon).toBe(200);
+  }
+});

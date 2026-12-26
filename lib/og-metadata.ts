@@ -215,7 +215,6 @@ export const defaultSiteMetadata: Metadata = {
     'apple-mobile-web-app-title': 'You Build It',
     'application-name': 'You Build It',
     'msapplication-TileColor': '#26754e',
-    'msapplication-config': '/icons/browserconfig.xml',
     // Educational content meta tags
     audience: 'developers, programmers, software engineers, students',
     subject: 'software development, programming, coding education',
@@ -236,8 +235,16 @@ export const defaultSiteMetadata: Metadata = {
   icons: {
     icon: [
       { url: '/icons/favicon.ico' },
-      { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
+      {
+        url: '/icons/android-chrome-192x192.png',
+        sizes: '192x192',
+        type: 'image/png',
+      },
+      {
+        url: '/icons/android-chrome-512x512.png',
+        sizes: '512x512',
+        type: 'image/png',
+      },
     ],
     apple: [{ url: '/icons/apple-touch-icon.png' }],
     shortcut: ['/icons/favicon.ico'],
