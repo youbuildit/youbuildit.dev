@@ -6,32 +6,27 @@ const route = '/challenge/build-your-own-json-parser';
 const sections = (page: Page) =>
   page.getByRole('navigation', { name: 'On this page' });
 
-// "At most 75 characters a line on desktop", "no sideways scrolling".
-for (const [width, size] of [
-  [1440, '17px'],
-  [390, '16px'],
+// A later request replaced the plan's 75 characters a line: "the text of a
+// challenge fills the full width of its column". Also "no sideways scrolling".
+// Desktop: the 1280px page less the 260px section list and the 32px gap.
+for (const [width, size, column] of [
+  [1440, '17px', 988],
+  [820, '17px', 756],
+  [390, '16px', 358],
 ] as const) {
-  test(`the brief stays readable at ${width}px`, async ({ page }) => {
+  test(`the brief fills its column at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(route);
-    const longest = await page.locator('.brief-text').evaluate(brief => {
-      const lines = new Map<string, number>();
-      brief.querySelectorAll('p, li').forEach((block, index) => {
-        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-        for (let node; (node = walker.nextNode());)
-          for (let i = 0; i < node.textContent!.length; i++) {
-            const range = document.createRange();
-            range.setStart(node, i);
-            range.setEnd(node, i + 1);
-            const box = range.getClientRects()[0];
-            if (!box) continue;
-            const line = `${index}:${Math.round((box.top + box.bottom) / 12)}`;
-            lines.set(line, (lines.get(line) ?? 0) + 1);
-          }
+    const edges = await page
+      .locator('.brief-summary, .brief-start, .brief-text > *')
+      .evaluateAll(blocks => {
+        const { left } = blocks[0].getBoundingClientRect();
+        return blocks.map(block =>
+          Math.round(block.getBoundingClientRect().right - left)
+        );
       });
-      return Math.max(...lines.values());
-    });
-    expect(longest).toBeLessThanOrEqual(75);
+    expect(edges.length).toBeGreaterThan(20);
+    expect([...new Set(edges)]).toEqual([column]);
     await expect(page.locator('.brief-text p').first()).toHaveCSS(
       'font-size',
       size

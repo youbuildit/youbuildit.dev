@@ -51,8 +51,10 @@
   color: white;
   font-weight: 600;
 }
+/* Shares the row with the link, which drops below only when 460px is not left. */
 .brief-start p {
-  max-width: 460px;
+  flex: 1 1 460px;
+  text-wrap: pretty;
 }
 .brief-start > div:first-child a,
 .brief-feedback a {
@@ -66,7 +68,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  max-width: 550px;
   margin-top: 24px;
   padding-top: 14px;
   border-top: 1px solid var(--line);

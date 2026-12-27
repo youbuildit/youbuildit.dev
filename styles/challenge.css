@@ -1,8 +1,7 @@
 .brief-page {
   display: grid;
-  grid-template-columns: minmax(0, 880px) 260px;
+  grid-template-columns: minmax(0, 1fr) 260px;
   grid-template-rows: auto 1fr;
-  justify-content: space-between;
   column-gap: 32px;
   padding-block: 40px 64px;
   overflow-wrap: anywhere;
@@ -35,10 +34,10 @@
   margin: 24px 0 20px;
 }
 .brief-summary {
-  max-width: 600px;
   font-size: 18px;
   line-height: 1.6;
   color: var(--quiet);
+  text-wrap: pretty;
 }
 .brief-facts {
   display: flex;
@@ -62,15 +61,11 @@
   font-size: 17px;
   line-height: 1.7;
 }
-/* 550px keeps 17px Geist within 75 characters a line. */
-.brief-text :is(h1, h2, h3, h4, p, ul, ol, blockquote) {
-  max-width: 550px;
-}
-.brief-text :is(ul, ol) {
-  max-width: 526px;
-}
+/* Text fills the column on purpose, so its lines run long. The extra space
+   between them helps the eye find the next one. */
 .brief-text :is(p, li) {
-  line-height: 1.7;
+  line-height: 1.8;
+  text-wrap: pretty;
 }
 .brief-text h2 {
   margin: 40px 0 16px;
@@ -247,6 +242,9 @@
 @media (max-width: 700px) {
   .brief-text {
     font-size: 16px;
+  }
+  .brief-text :is(p, li) {
+    line-height: 1.7;
   }
   .brief-head h1 {
     margin-top: 4px;
